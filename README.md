@@ -4,6 +4,10 @@
 
 範例案件：**高雄港洲際貨櫃中心計畫**（92 年評估書 0920572A、第一次環差 1000333A、第二次環差 1111083A）。
 
+**案例展示說明：[docs/case-kaohsiung-intercontinental.md](docs/case-kaohsiung-intercontinental.md)**｜線上展示：<https://claude.ai/artifact/HXHT7k6AVbpJRmgSNcju4M>
+
+![鳥瞰總覽](docs/img/01_overview.jpg)
+
 ## 目錄
 | 路徑 | 內容 |
 |---|---|
