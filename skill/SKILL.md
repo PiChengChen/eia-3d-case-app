@@ -71,6 +71,7 @@ description: 為一個環評開發案從書件到互動 3D App 一次建好：�
 - Artifact：首次用 publish_files 建立；之後先 list_files 再只上傳變更檔。已公開的 Artifact 重新發布要帶 `shared_live: "public"` 與 `artifact_title`。
 - 同步到使用者電腦 `EIA/models/<案件>/viewer/`（device_commit_files，大檔分批）。
 - Repo：新案件放在 `cases/<案件>/`，commit 訊息寫清楚新增了哪些圖層與資料來源。
+- GitHub Pages：以 `git subtree split --prefix <viewer 目錄>` 推到 `gh-pages` 分支，Pages 來源設為該分支根目錄（免費方案需公開 repo）。
 
 ## 踩過的坑
 - Artifact CSP 擋 data: fetch 與外部圖片；.glb 不能上傳。

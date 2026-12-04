@@ -4,7 +4,9 @@
 
 範例案件：**高雄港洲際貨櫃中心計畫**（92 年評估書 0920572A、第一次環差 1000333A、第二次環差 1111083A）。
 
-**案例展示說明：[docs/case-kaohsiung-intercontinental.md](docs/case-kaohsiung-intercontinental.md)**｜線上展示：<https://claude.ai/artifact/HXHT7k6AVbpJRmgSNcju4M>
+**線上 App（GitHub Pages）：<https://pichengchen.github.io/eia-3d-case-app/>**
+
+案例展示說明：[docs/case-kaohsiung-intercontinental.md](docs/case-kaohsiung-intercontinental.md)
 
 ![鳥瞰總覽](docs/img/01_overview.jpg)
 
@@ -25,6 +27,12 @@
 | `buildings.json` | OSM 建物足跡與高度（無樓層資料者為類型範圍內隨機值） |
 | `impact.json` | 路段車流比例、服務水準走廊 |
 | `monitoring.json` | 106Q1–111Q1 季監測（空品、噪音、振動、海域水質） |
+
+## 部署
+`viewer/` 以 `git subtree split --prefix viewer -b gh-pages` 推到 `gh-pages` 分支，GitHub Pages 由該分支根目錄發布。更新 App 後：
+```bash
+git subtree split --prefix viewer -b gh-pages-new && git push -f origin gh-pages-new:gh-pages && git branch -D gh-pages-new
+```
 
 ## 本機執行
 ```bash

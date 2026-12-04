@@ -1,6 +1,6 @@
 # 案例展示：高雄港洲際貨櫃中心計畫
 
-線上展示：<https://claude.ai/artifact/HXHT7k6AVbpJRmgSNcju4M>（本機版本見 `viewer/`，執行方式見 [README](../README.md)）
+線上 App：<https://pichengchen.github.io/eia-3d-case-app/>（GitHub Pages；另有 Claude Artifact 版本 <https://claude.ai/artifact/HXHT7k6AVbpJRmgSNcju4M>；本機執行見 [README](../README.md)）
 
 ![鳥瞰總覽](img/01_overview.jpg)
 
