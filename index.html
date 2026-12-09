@@ -309,11 +309,21 @@ const VIEWS = {
   ctl: [new THREE.Vector3(3900, 2500, 6500), new THREE.Vector3(3916, 0, 3693)],
   fac: [new THREE.Vector3(1700, 900, 200), new THREE.Vector3(2680, 0, -660)],
 };
-let tween = null;
+let tween = null, uwSaved = null;
 function go(k) {
   const [p, t] = VIEWS[k];
   tween = { p0: camera.position.clone(), t0: controls.target.clone(), p, t, s: performance.now() };
-  if (k === 'basin' || k === 'bio') { setLayer('water', false); setLayer('map', false); setLayer('bed', true); setLayer('bio', true); for (const x of ['air', 'nz', 'wind', 'th', 'los', 'stn', 'rcpt', 'mon', 'eco']) setLayer(x, false); }
+  const UW = ['water', 'map', 'bed', 'bio', 'air', 'nz', 'wind', 'th', 'los', 'stn', 'rcpt', 'mon', 'eco'];
+  if (k === 'basin' || k === 'bio') {
+    // 進入水下視角：先記住原本圖層狀態，再關掉海面與底圖
+    if (!uwSaved) { uwSaved = {}; for (const x of UW) { const cb = lyrEl.querySelector(`input[data-k=${x}]`); if (cb) uwSaved[x] = cb.checked; } }
+    setLayer('water', false); setLayer('map', false); setLayer('bed', true); setLayer('bio', true); for (const x of ['air', 'nz', 'wind', 'th', 'los', 'stn', 'rcpt', 'mon', 'eco']) setLayer(x, false);
+  } else if (uwSaved) {
+    // 回到地面視角：還原進入水下前的圖層（底圖海面一定打開）
+    for (const x in uwSaved) setLayer(x, uwSaved[x]);
+    if (!uwSaved.map) setLayer('map', true);
+    uwSaved = null;
+  }
   document.querySelectorAll('.views button').forEach(b => b.classList.toggle('on', b.dataset.v === k));
 }
 camera.position.copy(VIEWS.oblique[0]); controls.target.copy(VIEWS.oblique[1]);
