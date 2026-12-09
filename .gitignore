@@ -3,3 +3,4 @@ osm_xml/
 __pycache__/
 *.pyc
 *.blend1
+.netlify

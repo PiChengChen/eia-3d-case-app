@@ -4,7 +4,7 @@
 
 範例案件：**高雄港洲際貨櫃中心計畫**（92 年評估書 0920572A、第一次環差 1000333A、第二次環差 1111083A）。
 
-**線上 App（GitHub Pages）：<https://pichengchen.github.io/eia-3d-case-app/>**
+**線上 App：<https://kaohsiung-icc-eia-3d.netlify.app>（Netlify）／<https://pichengchen.github.io/eia-3d-case-app/>（GitHub Pages）**
 
 案例展示說明：[docs/case-kaohsiung-intercontinental.md](docs/case-kaohsiung-intercontinental.md)
 
