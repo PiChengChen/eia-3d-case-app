@@ -10,9 +10,13 @@
 
 ![鳥瞰總覽](docs/img/01_overview.jpg)
 
+## 多案版本
+[`multi-case/`](multi-case/) 是可在同一個 App 內切換 11 個環評開發案的版本，線上看：<https://claude.ai/artifact/28HNsEw1dhUhE2AxUKHUFb>。
+
 ## 目錄
 | 路徑 | 內容 |
 |---|---|
+| `multi-case/` | 多案切換 App、資料與建置腳本 |
 | `viewer/` | 範例 App（單一 `index.html`，three.js r160 由 CDN 載入）與資料檔 |
 | `scripts/` | 建模、對位、底圖與向量下載、路網、影響資料、季監測解析、測試 |
 | `skill/SKILL.md` | Claude 技能：依案件從書件一路做到發布的流程 |
