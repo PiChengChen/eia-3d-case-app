@@ -14,7 +14,7 @@ PICTURE: three.js 3D 場景本身，上面浮著中文標籤
 COLOUR and TYPE: 白底黑字、混凝土灰面板、安全黃只用在迴船池航道與選取；Hanken Grotesk + Noto Sans TC
 LAYOUT: 頂部窄標題列；場景與 300px 圖例欄並排，900px 以下堆疊
 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141414,#ecebe7);--mut:light-dark(#5d5d59,#a9a8a2);--pl:light-dark(#f1f1ee,#262624);--ln:light-dark(#d8d8d4,#3a3a37);--ac:#ffe600}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141414,#ecebe7);--mut:light-dark(#5d5d59,#a9a8a2);--pl:light-dark(#f1f1ee,#262624);--ln:light-dark(#d8d8d4,#3a3a37);--ac:#ffe600;--btn:light-dark(#ffffff,#2f2f2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -29,6 +29,7 @@ html,body{height:100%}body{display:flex;flex-direction:column}
 .lb{font:500 13px/1.2 "Noto Sans TC",sans-serif;color:#141414;background:rgba(255,255,255,.86);padding:3px 7px;border-radius:3px;white-space:nowrap;border:1px solid rgba(0,0,0,.15)}
 .views{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
 .views button,.panel button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:4px;border:1px solid #141414;background:#fff;color:#141414;cursor:pointer}
+.panel button{border-color:var(--ln);background:var(--btn);color:var(--ink)}
 .views button.on{background:#141414;color:#fff}
 .load{position:absolute;inset:0;display:grid;place-items:center;background:#cfdbe6;color:#141414;z-index:3;font-size:15px}
 .load b{display:block;width:220px;height:4px;background:#e8eef3;margin-top:8px}.load i{display:block;height:100%;width:0;background:#141414}
@@ -38,7 +39,7 @@ html,body{height:100%}body{display:flex;flex-direction:column}
 .panel{border-left:1px solid var(--ln);padding:16px;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
 .panel h2{font-size:15px;margin:0 0 8px;font-weight:700}
 .lyr label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;cursor:pointer}
-.lyr input{width:18px;height:18px;margin:0;accent-color:#141414}
+.lyr input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .lyr details{border-bottom:1px solid var(--ln)}.lyr details:first-child{border-top:1px solid var(--ln)}
 .lyr summary{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;list-style:none;font-size:15px;font-weight:600}
 .lyr summary::-webkit-details-marker{display:none}
@@ -46,23 +47,23 @@ html,body{height:100%}body{display:flex;flex-direction:column}
 .lyr details[open] summary::after{transform:rotate(45deg)}
 .lyr summary .cnt{font-weight:400;font-size:13px;color:#5d5d59}
 .lyr .items{padding:0 0 8px 28px}
-.lyr .tools{display:flex;gap:8px;margin-bottom:8px}.lyr .tools button{min-height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;background:#fff;font:inherit;font-size:13px;cursor:pointer}
+.lyr .tools{display:flex;gap:8px;margin-bottom:8px}.lyr .tools button{min-height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;background:var(--btn);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.lyr summary::after{transition:none}}
 .sw{width:14px;height:14px;border-radius:2px;border:1px solid rgba(0,0,0,.25);flex:none}
 .row{display:flex;align-items:center;gap:10px}
-input[type=range]{flex:1;accent-color:#141414;height:32px}
+input[type=range]{flex:1;accent-color:var(--ink);height:32px}
 .val{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
 dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:13px;color:var(--mut);margin:0}
 .panel a{color:var(--ink)}
-.sndbtn{position:absolute;right:12px;bottom:44px;z-index:3;min-height:40px;padding:0 14px;border:1px solid #141414;border-radius:4px;background:#fff;font:inherit;font-size:14px;cursor:pointer}
-.sndbtn[aria-pressed=true],#snd2[aria-pressed=true]{background:#141414;color:#fff}
-.sndl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;font-size:14px}.sndl label{display:flex;align-items:center;gap:8px;min-height:34px}.sndl input{width:18px;height:18px;margin:0;accent-color:#141414}
-.sndl button{min-height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;background:#fff;font:inherit;font-size:13px;cursor:pointer}
+.sndbtn{position:absolute;right:12px;bottom:44px;z-index:3;min-height:40px;padding:0 14px;border:1px solid #141414;border-radius:4px;background:var(--btn);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.sndbtn[aria-pressed=true],#snd2[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sndl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;font-size:14px}.sndl label{display:flex;align-items:center;gap:8px;min-height:34px}.sndl input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.sndl button{min-height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;background:var(--btn);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .tabs{position:sticky;top:-16px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:-16px -16px 0;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--ln)}
-.tabs button{min-height:40px;border:1px solid var(--ln);border-radius:4px;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
-.tabs button[aria-selected=true]{background:#141414;color:#fff;border-color:#141414}
+.tabs button{min-height:40px;padding:4px 2px!important;white-space:nowrap;border:1px solid var(--ln);border-radius:4px;background:var(--btn);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tabs button:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
 .tp{display:flex;flex-direction:column;gap:18px}.tp[hidden]{display:none}
 details.sec{border-bottom:1px solid var(--ln);padding-bottom:6px}
@@ -74,7 +75,7 @@ details.sec[open]>summary::after{transform:rotate(45deg)}
 .secb{padding-top:6px}
 
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.seg label{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;font-size:14px;cursor:pointer}.seg label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.seg input{accent-color:#141414;margin:0}.seg button{min-height:36px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;background:#fff;font:inherit;font-size:14px;cursor:pointer}.seg button:hover{border-color:var(--ink)}
+.seg input{accent-color:var(--ink);margin:0}.seg button{min-height:36px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;background:var(--btn);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.seg button:hover{border-color:var(--ink)}
 h3.sub{font-size:15px;margin:10px 0 6px}
 label.row{margin:6px 0}label.row>span{min-width:5.5em;font-size:14px}label.row b{font-weight:500;min-width:6.5em;text-align:right;font-size:14px}label.row select{font:inherit;font-size:14px;min-height:34px;flex:1}label.row input[type=range]{flex:1}
 table.st{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}table.st th,table.st td{padding:5px 4px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}table.st td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -87,6 +88,24 @@ table.st{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}table
 .pin{font:500 12px/1.25 "Noto Sans TC",sans-serif;color:#141414;background:#fff;padding:3px 7px;border-radius:3px;white-space:nowrap;border:1px solid #141414;pointer-events:none}.pin b{font-weight:700}.pin small{display:block;color:#5d5d59;font-size:11px}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:900px){html,body{height:auto}body{display:block}.main{grid-template-columns:minmax(0,1fr)}.stage{height:62vh;min-height:360px}.panel{overflow:visible}.panel{border-left:0;border-top:1px solid var(--ln)}}
+.q{flex:none;width:28px;height:28px!important;min-height:28px!important;padding:0!important;margin-left:8px;border-radius:50%!important;border:1.5px solid var(--ink)!important;background:var(--btn)!important;color:var(--ink)!important;font-weight:700!important;font-size:15px!important;line-height:1;position:relative}
+.q::after{content:'';position:absolute;inset:-7px}
+.q:hover{background:var(--ink)!important;color:var(--bg)!important}
+.hq{display:flex;align-items:center;margin-bottom:8px}.hq h2{margin:0}
+small.sm{display:block;font-size:12px;color:var(--mut)}
+#hd{width:min(760px,calc(100vw - 24px));max-height:min(86vh,900px);padding:0;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);overflow:hidden}
+#hd[open]{display:flex;flex-direction:column}
+#hd::backdrop{background:rgba(10,14,18,.5)}
+.hdh{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--ln)}
+.hdh h2{margin:0;font-size:19px}.hdh button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--ln);border-radius:4px;background:var(--btn);color:var(--ink);cursor:pointer}
+.hdb{padding:4px 18px 20px;overflow-y:auto;font-size:15px;line-height:1.65}
+.hdb h3{font-size:16px;margin:20px 0 6px}.hdb p{margin:6px 0}.hdb ul{margin:6px 0;padding-left:1.3em}.hdb li{margin:3px 0}
+.hdb .eq{font-family:Cambria,"Times New Roman","Noto Serif TC",serif;font-size:17px;line-height:1.75;background:var(--pl);padding:8px 14px;border-radius:4px;margin:8px 0;overflow-x:auto}
+.hdb .eq span{display:block;font:13px/1.5 "Hanken Grotesk","Noto Sans TC",sans-serif;color:var(--mut)}
+.hdb table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.hdb th,.hdb td{padding:6px 8px 6px 0;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}.hdb th{color:var(--mut);font-weight:500}
+.hdb .tw{overflow-x:auto}.hdb a{color:var(--ink)}
+.bg{display:inline-block;padding:0 6px;border-radius:3px;font-size:12px;line-height:1.6;white-space:nowrap;color:#141414;background:#cfe3d4}.bg.l{background:#cddcf0}.bg.a{background:#f6dcae}.bg.c{background:#e3d3ee}
+.panel .bad{color:light-dark(#b3261e,#ff8a80)}
 </style>
 </head>
 <body>
@@ -107,39 +126,52 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 </div>
 <aside class="panel">
 <div class="tabs" role="tablist" aria-label="側欄"><button type="button" role="tab" id="tab-lyr" aria-controls="tp-lyr" aria-selected="true" tabindex="0" data-tab="lyr">1 圖層</button><button type="button" role="tab" id="tab-ctl" aria-controls="tp-ctl" aria-selected="false" tabindex="-1" data-tab="ctl">2 調控</button><button type="button" role="tab" id="tab-view" aria-controls="tp-view" aria-selected="false" tabindex="-1" data-tab="view">3 檢視</button><button type="button" role="tab" id="tab-etc" aria-controls="tp-etc" aria-selected="false" tabindex="-1" data-tab="etc">4 其他</button></div>
-<div class="tp" role="tabpanel" id="tp-lyr" aria-labelledby="tab-lyr"><section><h2>圖層</h2><div class="lyr" id="lyr"></div></section></div><div class="tp" role="tabpanel" id="tp-ctl" aria-labelledby="tab-ctl" hidden><details class="sec" open><summary><h2>貨櫃車模擬</h2></summary><div class="secb">
+<div class="tp" role="tabpanel" id="tp-lyr" aria-labelledby="tab-lyr"><section><h2>圖層</h2><div class="lyr" id="lyr"></div></section></div><div class="tp" role="tabpanel" id="tp-ctl" aria-labelledby="tab-ctl" hidden><details class="sec" open><summary><h2>貨櫃車模擬</h2><button type="button" class="q" data-help="truck" aria-label="貨櫃車模擬：方法說明">?</button></summary><div class="secb">
 <div class="row"><span style="min-width:4.5em">車輛數</span><input type="range" id="tc" min="5" max="30" step="1" value="12" aria-label="貨櫃車數量"><span class="val" id="tcv">12 台</span></div>
 <div class="row"><span style="min-width:4.5em">模擬速度</span><input type="range" id="sp" min="1" max="30" step="1" value="10" aria-label="模擬速度倍數"><span class="val" id="spv">10×</span></div>
+<div class="row"><span style="min-width:4.5em">行車速度</span><input type="range" id="tv" min="30" max="70" step="5" value="45" aria-label="行車速度"><span class="val" id="tvv">45 km/h</span></div>
 <div class="row"><span style="min-width:4.5em">車輛放大</span><input type="range" id="vs" min="1" max="8" step="1" value="4" aria-label="車輛顯示放大倍數"><span class="val" id="vsv">4×</span></div>
 <div class="row" style="flex-wrap:wrap;margin-top:6px"><button id="pause">暫停</button><button id="follow">跟隨一台貨車</button></div>
 <dl style="margin-top:10px"><dt>進港中</dt><dd id="s_in">0</dd><dt>碼頭作業中</dt><dd id="s_wk">0</dd><dt>出港中</dt><dd id="s_out">0</dd><dt>累計完成往返</dt><dd id="s_done">0</dd></dl>
-<p class="note">道路取自 OSM（含高雄港聯外高架道路、沿海四路、南星路、中林路與港區道路）；貨車由市區 15 個路口出發，走最短路徑到第七貨櫃中心或洲際二期，裝卸後原路返回。行車速度約 45 km/h，未模擬號誌與車輛避讓；車輛放大只為了看得見。</p></div></details>
-<details class="sec"><summary><h2>交通與噪音情境</h2></summary><div class="secb">
+<p class="note">道路取自 OSM（含高雄港聯外高架道路、沿海四路、南星路、中林路與港區道路）；貨車由市區 15 個路口出發，走最短路徑到第七貨櫃中心或洲際二期，裝卸後原路返回。行車速度同時影響噪音與振動；經過南星路與沿海二路時，再依該路段 V/C 以 BPR 函數減速。未模擬號誌與車輛避讓；車輛放大只為了看得見。</p></div></details>
+<details class="sec"><summary><h2>交通與噪音情境</h2><button type="button" class="q" data-help="noise" aria-label="交通與噪音情境：方法說明">?</button></summary><div class="secb">
 <div class="seg" role="radiogroup" aria-label="情境"><label><input type="radio" name="scn" value="0">現況背景</label><label><input type="radio" name="scn" value="1" checked>營運期（依車輛數）</label></div>
+<div class="seg" role="radiogroup" aria-label="地面吸音"><label><input type="radio" name="gnd" value="0" checked>硬地面（每倍距離 −3 dB）</label><label><input type="radio" name="gnd" value="0.5">軟地面（−4.5 dB）</label></div>
+<label class="row"><span>減噪措施</span><input id="n_mit" type="range" min="0" max="10" step="1" value="0"><b id="n_mitv">0 dB</b></label>
 <div class="seg" role="radiogroup" aria-label="尖峰時段"><label><input type="radio" name="pk" value="am">上午尖峰</label><label><input type="radio" name="pk" value="pm" checked>下午尖峰</label></div>
 <dl><dt>衍生貨運量</dt><dd id="i_q">–</dd><dt>約當聯結車</dt><dd id="i_v">–</dd><dt>最差服務水準</dt><dd id="i_los">–</dd><dt>噪音超標測站</dt><dd id="i_nz">–</dd></dl>
 <table class="st" aria-label="監測站即時評估"><thead><tr><th>測站</th><th>服務水準<br>東／西</th><th>噪音<br>dB(A)</th></tr></thead><tbody id="i_tb"></tbody></table>
+<table class="st" aria-label="受體衍生交通噪音"><thead><tr><th>受體（路線模式）</th><th>衍生噪音 dB(A)</th></tr></thead><tbody id="n_rc"></tbody></table>
 <div class="leg" aria-label="服務水準圖例"><span><i style="background:#1a9850"></i>A</span><span><i style="background:#91cf60"></i>B</span><span><i style="background:#fee08b"></i>C</span><span><i style="background:#fdae61"></i>D</span><span><i style="background:#f46d43"></i>E</span><span><i style="background:#a50026"></i>F</span></div>
-<div class="leg" aria-label="噪音帶圖例"><span><i style="background:#f6e27a"></i>≥55</span><span><i style="background:#f0a04b"></i>≥60</span><span><i style="background:#d9472b"></i>≥65 dB(A) 衍生交通噪音</span></div>
-<p class="note" style="margin-top:8px">依第二次環差（1111083A）表 6.4-6、6.2-17、6.2-16、6.1-16。車輛數換算：每台模擬車代表尖峰小時 74.7 PCU，30 台＝報告「洲際交通評估」2,240 PCU/hr，約 28 台＝本次變更 2,107 PCU/hr。服務水準與測站噪音沿用報告做法，把全部衍生量指派到每個測站；路旁噪音帶則依模擬路線分配到各路段，以 15 m 處 69.3 dB(A)（報告值）為基準、線源每加倍距離減 3 dB 推估。南星路與沿海二路兩側的色帶分別是兩個方向的服務水準（靠右行駛的一側）。點選測站或受體看細節。</p></div></details>
-<details class="sec"><summary><h2>空品與溫排水</h2></summary><div class="secb">
-<h3 class="sub">空品擴散（高斯煙流示意）</h3>
-<label class="row"><span>污染物</span><select id="a_pol"><option value="nox">NO₂（由 NOx 換算）</option><option value="pm10">PM10</option></select></label>
+<div class="leg" id="n_leg" aria-label="噪音帶圖例"></div>
+<p class="note" style="margin-top:8px">依第二次環差（1111083A）表 6.4-6、6.2-17、6.2-16、6.1-16。車輛數換算：每台模擬車代表尖峰小時 74.7 PCU，30 台＝報告「洲際交通評估」2,240 PCU/hr，約 28 台＝本次變更 2,107 PCU/hr。服務水準與測站噪音沿用報告做法，把全部衍生量指派到每個測站；路旁噪音帶改以能量積分計算：把各路段切成 30 m 點源疊加，考慮路段長度、地面吸音與 OSM 建物遮蔽，以 15 m 處 69.3 dB(A)（報告值）為基準。南星路與沿海二路兩側的色帶分別是兩個方向的服務水準（靠右行駛的一側）。點選測站或受體看細節。</p></div></details>
+<details class="sec"><summary><h2>空品擴散</h2><button type="button" class="q" data-help="air" aria-label="空品擴散：方法說明">?</button></summary><div class="secb">
+<label class="row"><span>污染物</span><select id="a_pol"><option value="nox">NO₂（由 NOx 換算）</option><option value="pm10">PM10（引擎排氣）</option></select></label>
 <label class="row"><span>風向（來向）</span><input id="a_wd" type="range" min="0" max="355" step="5" value="0"><b id="a_dir">0°</b></label>
 <div class="seg"><button type="button" data-wind="0">北風（冬季常見）</button><button type="button" data-wind="225">西南風（夏季常見）</button><button type="button" data-wind="270">西風</button></div>
 <label class="row"><span>風速</span><input id="a_wu" type="range" min="1" max="10" step="0.5" value="3"><b id="a_wuv">3 m/s</b></label>
 <label class="row"><span>大氣穩定度</span><select id="a_st"><option value="AB">不穩定（A–B）</option><option value="C">略不穩定（C）</option><option value="D" selected>中性（D）</option><option value="EF">穩定（E–F）</option></select></label>
-<dl><dt>網格最大增量</dt><dd id="a_max">–</dd></dl>
-<table class="st" aria-label="受體空品增量"><thead><tr><th>受體</th><th>增量</th></tr></thead><tbody id="a_rc"></tbody></table>
+<label class="row"><span>混合層高度</span><input id="a_zi" type="range" min="200" max="2000" step="100" value="1000"><b id="a_ziv">1,000 m</b></label>
+<h3 class="sub">減輕對策</h3>
+<label class="row"><span>岸電使用率</span><input id="a_sp" type="range" min="0" max="100" step="5" value="0"><b id="a_spv">0%</b></label>
+<label class="row"><span>零排放車比例</span><input id="a_ev" type="range" min="0" max="100" step="5" value="0"><b id="a_evv">0%</b></label>
+<dl><dt>網格最大小時增量</dt><dd id="a_max">–</dd><dt>有效煙囪高（抬升後）</dt><dd id="a_he">–</dd></dl>
+<table class="st" aria-label="受體空品增量"><thead><tr><th>受體</th><th id="a_h1">小時增量</th><th id="a_h2">加背景</th></tr></thead><tbody id="a_rc"></tbody></table>
 <div class="leg" id="a_leg"></div>
-<p class="note" style="margin-top:8px">排放源：19 席船席停泊發電機（NOx 623.08、PM10 15.31 公噸/年，表 6.1-11，煙囪高 40 m 假設）＋尖峰小時貨櫃車（表 6.1-13 排放係數 × 模擬路線車流，跟車輛數連動）。Briggs 都市擴散參數、地面反射、NO₂/NOx＝0.75。這是單一風向的篩選估算，不是報告的 ISCST3 結果。</p>
-<h3 class="sub">溫排水</h3>
+<h3 class="sub">最不利氣象搜尋</h3>
+<p class="note">掃描 36 個風向 × 15 種白天的風速與穩定度組合（A–D）。點一列可套用該氣象。</p>
+<table class="st" aria-label="最不利氣象"><thead><tr><th>受體</th><th>最不利增量</th><th>書件</th></tr></thead><tbody id="a_wc"></tbody></table>
+<p class="note" style="margin-top:8px">排放源：19 席船席停泊發電機（表 6.1-11 年排放量）與尖峰小時貨櫃車（表 6.1-13 係數 × 模擬路線車流）。採 ISC3 都市模式的公式，含浮力抬升、風速剖面、混合層反射；NO₂ 以 ARM2 換算。這是篩選估算，不能取代書件的 ISCST3 或現行 AERMOD。</p></div></details>
+<details class="sec"><summary><h2>溫排水</h2><button type="button" class="q" data-help="thermal" aria-label="溫排水：方法說明">?</button></summary><div class="secb">
 <div class="seg" role="radiogroup" aria-label="書件版本"><label><input type="radio" name="thv" value="orig">原環評（92）</label><label><input type="radio" name="thv" value="diff" checked>環差（101 起）</label></div>
-<dl><dt>500 m 處溫升（此刻）</dt><dd id="t_500">–</dd><dt>潮週期最大</dt><dd id="t_max">–</dd><dt>潮流</dt><dd id="t_tide">–</dd></dl>
-<div class="leg"><span><i style="background:rgb(255,240,170)"></i>0.5–1</span><span><i style="background:rgb(254,196,79)"></i>1–2</span><span><i style="background:rgb(253,141,60)"></i>2–3</span><span><i style="background:rgb(240,59,32)"></i>3–4</span><span><i style="background:rgb(165,0,38)"></i>≥4 ℃</span></div>
-<p class="note" style="margin-top:8px"><span id="t_src"></span>。羽流為示意：排放口溫升假設 7 ℃、沿岸拉長，潮流週期 12.42 小時（隨模擬速度加快），衰減長度校正成 500 m 處最大溫升等於報告值。排放口位置依書件文字判讀。</p></div></details>
-<details class="sec"><summary><h2>引進產業與碳排</h2></summary><div class="secb">
+<label class="row"><span>潮流振幅</span><input id="t_u" type="range" min="0.1" max="0.6" step="0.05" value="0.25"><b id="t_uv">0.25 m/s</b></label>
+<label class="row"><span>擴散係數 K</span><input id="t_k" type="range" min="1" max="20" step="1" value="5"><b id="t_kv">5 m²/s</b></label>
+<dl><dt>500 m 處溫升（此刻）</dt><dd id="t_500">–</dd><dt>潮週期最大</dt><dd id="t_max">–</dd><dt>溫升 ≥1 ℃ 面積（此刻）</dt><dd id="t_area">–</dd><dt>潮流</dt><dd id="t_tide">–</dd><dt>反推熱負荷</dt><dd id="t_mw">–</dd></dl>
+<div class="leg" id="t_leg"></div>
+<p class="note" style="margin-top:8px"><span id="t_src"></span>。羽流由二維平流擴散方程式即時求解，潮流會繞過堤岸；排放強度在參考條件（0.25 m/s、K＝5）下校正成 500 m 最大溫升等於書件值，之後固定，所以調整潮流或 K 時溫升會跟著變。排放口位置依書件文字判讀</p></div></details>
+<details class="sec"><summary><h2>引進產業與碳排</h2><button type="button" class="q" data-help="carbon" aria-label="引進產業與碳排：方法說明">?</button></summary><div class="secb">
 <div class="seg" role="radiogroup" aria-label="興建階段"><label><input type="radio" name="fph" value="1">第一階段</label><label><input type="radio" name="fph" value="2">第二階段</label><label><input type="radio" name="fph" value="3" checked>第三階段</label></div>
+<label class="row"><span>電網係數</span><input id="c_ef" type="range" min="20" max="100" step="5" value="100"><b id="c_efv">書件值</b></label>
 <table class="st" aria-label="年碳排與減量"><thead><tr><th>項目（公噸 CO₂e/年）</th><th></th></tr></thead><tbody id="c_tb"></tbody></table>
 <div id="c_bar" style="margin-top:8px"></div>
 <p class="note" id="c_note"></p>
@@ -147,7 +179,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 <div class="seg"><button type="button" id="c_reset">重新累計</button></div>
 <p class="note">依第二次環差表 6.1-19、6.1-20 與 6.1 節四（光電 3,378／243／1,179 kWp，減碳 1,971／142／688 公噸）。累計值跟著模擬速度跑（1× ＝ 每秒 1 分鐘）。委員會要求補 CH₄、N₂O，目前書件數值仍只有 CO₂ 係數換算。</p>
 </div></details>
-<details class="sec"><summary><h2>季監測資料（106Q1–111Q1）</h2></summary><div class="secb">
+<details class="sec"><summary><h2>季監測資料（106Q1–111Q1）</h2><button type="button" class="q" data-help="mon" aria-label="季監測資料：方法說明">?</button></summary><div class="secb">
 <label class="row"><span>類別</span><select id="m_g"><option>空氣品質</option><option selected>噪音</option><option>振動</option><option>海域水質</option></select></label>
 <label class="row"><span>測項</span><select id="m_k"></select></label>
 <label class="row"><span>季別</span><input id="m_s" type="range" min="0" max="20" step="1" value="20" aria-label="季別"></label>
@@ -157,28 +189,32 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 <div class="leg" id="m_leg"></div>
 <h3 class="sub">本季超標項目</h3>
 <ul id="m_ex" style="margin:0;padding-left:1.2em;font-size:13px;line-height:1.5"></ul>
-<p class="note" style="margin-top:8px">21 季資料引自第二次環差表 6.1-2（空品：鳳林國小、鳳北路路邊）、6.2-5（噪音）、6.2-6（振動）、6.3-1／6.3-2（海域水質 10m-1 表層與中層），原始來源為高雄港洲際貨櫃中心環境監測計畫。地圖上的柱高是測值除以標準（無標準的測項除以歷季最大值），紅色超標、橘色達標準 80% 以上。點柱子看該站全部測項。海域生態的物種資料書件未列，需要另取監測季報。</p></div></details></div><div class="tp" role="tabpanel" id="tp-view" aria-labelledby="tab-view" hidden><section><h2>開發前地貌比較</h2>
+<p class="note" style="margin-top:8px">21 季資料引自第二次環差表 6.1-2（空品：鳳林國小、鳳北路路邊）、6.2-5（噪音）、6.2-6（振動）、6.3-1／6.3-2（海域水質 10m-1 表層與中層），原始來源為高雄港洲際貨櫃中心環境監測計畫。地圖上的柱高是測值除以標準（無標準的測項除以歷季最大值），紅色超標、橘色達標準 80% 以上。點柱子看該站全部測項。海域生態的物種資料書件未列，需要另取監測季報。</p></div></details></div><div class="tp" role="tabpanel" id="tp-view" aria-labelledby="tab-view" hidden><section><div class="hq"><h2>開發前地貌比較</h2><button type="button" class="q" data-help="era" aria-label="開發前地貌比較：方法說明">?</button></div>
 <div class="seg" role="radiogroup" aria-label="底圖年代"><label><input type="radio" name="era" value="now" checked>現況（OSM）</label><label><input type="radio" name="era" value="2001">民國 90 年</label><label><input type="radio" name="era" value="1993">民國 82 年</label></div>
 <label class="row"><span>歷史圖疊合</span><input id="h_mix" type="range" min="0" max="100" step="5" value="100" aria-label="歷史地形圖疊合比例"><b id="h_mixv">100%</b></label>
-<label style="display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px"><input type="checkbox" id="h_hide" checked style="width:18px;height:18px;accent-color:#141414">切換到歷史圖時，隱藏開發後的物件</label>
+<label style="display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px"><input type="checkbox" id="h_hide" checked style="width:18px;height:18px;accent-color:var(--ink)">切換到歷史圖時，隱藏開發後的物件</label>
 <p class="note" id="h_note">選擇年代後，地圖改用中央研究院「臺灣百年歷史地圖」的經建版地形圖（內政部測製，1:25,000）。海域重新著色成動態海面，陸地保留原圖。拉動疊合比例可以和現況互相對照。</p></section>
-<section><h2>景觀視點（人眼高度）</h2>
+<section><div class="hq"><h2>景觀視點（人眼高度）</h2><button type="button" class="q" data-help="view" aria-label="景觀視點（人眼高度）：方法說明">?</button></div>
 <div class="seg" id="v_btns"></div>
 <dl><dt>目前視點</dt><dd id="v_cur">—</dd></dl>
 <label class="chk" style="display:flex;align-items:center;gap:8px;min-height:36px"><input type="checkbox" id="v_hide">隱藏新增開發物件（比較開發前）</label>
 <div class="seg"><button type="button" id="v_back">回到鳥瞰</button></div>
 <p class="note">進入視點會把高程放大改為 1×，並暫時關閉分析圖層與文字標籤；按「回到鳥瞰」還原。底圖是 OSM 現況，隱藏的是 3D 模型新增的新生地、碼頭、船舶、起重機、廠房與植栽。</p>
 </section>
-<section><h2>高程放大</h2>
+<section><div class="hq"><h2>高程放大</h2><button type="button" class="q" data-help="ve" aria-label="高程放大：方法說明">?</button></div>
 <div class="row"><input type="range" id="ve" min="1" max="12" step="1" value="6" aria-label="高程放大倍數"><span class="val" id="vev">6×</span></div>
 <p class="note">設為 1× 即真實比例；水深只有約 20 m，放大後才看得出浚深的港池。</p></section>
+<section><h2>畫面品質</h2>
+<label style="display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px"><input type="checkbox" id="g_sh" checked style="width:18px;height:18px;accent-color:var(--ink)">陰影</label>
+<label style="display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px"><input type="checkbox" id="g_dc" checked style="width:18px;height:18px;accent-color:var(--ink)">自動隱藏重疊的標籤</label>
+<p class="note">畫面不順時可關閉陰影。被隱藏的標籤，拉近後會再出現。</p></section>
 <section><h2>原規劃模型透明度</h2>
 <div class="row"><input type="range" id="mt" min="10" max="100" step="5" value="45" aria-label="原規劃模型不透明度"><span class="val" id="mtv">45%</span></div>
 <p class="note">調低可看到模型底下現況的港區道路與貨車。</p></section>
 <section><h2>OSM 底圖透明度</h2>
 <div class="row"><input type="range" id="mo" min="0" max="100" step="5" value="100" aria-label="底圖不透明度"><span class="val" id="mov">100%</span></div>
 <p class="note">底圖與道路抬高到原規劃新生地的高度（+5 m × 高程放大倍數）。底圖是 115 年 12 月下載的 OSM 現況，已建成第七貨櫃中心與洲際二期；模型是 92 年原規劃，可對照差異。</p></section>
-<section><h2>生態與水下生物</h2>
+<section><div class="hq"><h2>生態與水下生物</h2><button type="button" class="q" data-help="eco" aria-label="生態與水下生物：方法說明">?</button></div>
 <p class="note">海域：出港處為衝擊區（本次新增）、10米-2 為對照區，依 BACI 設計；另有 20米-1 測站與 A–D 水質測站（位置由圖 7.2-1、7.2-2 判讀）。陸域：A6-B 用地施工前調查 1 次，胸徑 10 cm 以上原生喬木移植。點選浮標或廠區標記看細節。</p>
 <label class="row"><span>水下生物放大</span><input id="b_mag" type="range" min="50" max="300" step="10" value="150" aria-label="水下生物放大倍數"><b id="b_magv">150×</b></label>
 <p class="note">港池水下生物：書件記錄的優勢與普遍物種（魚類、烏賊、蟹、蝦、海鰓），按「港池水下」或「水下生物」看。書件沒有珊瑚紀錄；採樣在港外 10 m、20 m 等深線，放在港池內僅為示意。</p></section><section><h2>背景音效</h2>
@@ -207,13 +243,227 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 <section><h2>建築量體</h2><p class="note">OSM 建築輪廓 <b id="bn">…</b> 棟，高度依類型隨機產生（非實測）。OSM 在市區住宅的輪廓不完整，空白處不代表沒有建築。</p></section></div>
 </aside>
 </div>
+<dialog id="hd" aria-labelledby="hd_t"><div class="hdh"><h2 id="hd_t"></h2><button type="button" id="hd_x" aria-label="關閉">關閉</button></div><div class="hdb" id="hd_b"></div></dialog>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-let CRN = [], TUG = [];
+/*SIM-BEGIN 計算核心：純函式，不碰 DOM，可在 Node 單獨測試*/
+const SIM = (() => {
+  // ---------- 空品：ISC3 都市模式的穩態高斯煙流 ----------
+  const TA = 298, G0 = 9.81;
+  const PEXP = { AB: 0.15, C: 0.20, D: 0.25, EF: 0.30 };              // 都市風速剖面指數
+  const STACK = { h: 43, d: 0.5, v: 16, T: 618 };                      // 靠泊船舶發電機煙囪（CARB）
+  const ROAD = { h: 3.4, sy0: 100 / 2.15, sz0: 6.8 / 2.15, cell: 100 }; // 道路體積源
+  function sig(st, x) {
+    const r = Math.sqrt(1 + 0.0004 * x);
+    switch (st) {
+      case 'AB': return [0.32 * x / r, 0.24 * x * Math.sqrt(1 + 0.001 * x)];
+      case 'C': return [0.22 * x / r, 0.20 * x];
+      case 'D': return [0.16 * x / r, 0.14 * x / Math.sqrt(1 + 0.0003 * x)];
+      default: return [0.11 * x / r, 0.08 * x / Math.sqrt(1 + 0.0015 * x)];
+    }
+  }
+  function virt(st, k, s0) { let a = 0, b = 20000; for (let i = 0; i < 48; i++) { const m = (a + b) / 2; if (sig(st, m)[k] < s0) a = m; else b = m; } return (a + b) / 2; }
+  const windAt = (u10, h, st) => Math.max(1, h > 10 ? u10 * Math.pow(h / 10, PEXP[st]) : u10);
+  function rise(u10, st, S = STACK) {                                  // Briggs 浮力抬升
+    const us = windAt(u10, S.h, st), F = G0 * S.v * S.d * S.d * (S.T - TA) / (4 * S.T);
+    const hs = S.h + (S.v < 1.5 * us ? 2 * S.d * (S.v / us - 1.5) : 0); // 煙囪頂下洗
+    let dh, xf;
+    if (st === 'EF') { const s = G0 / TA * 0.020; dh = 2.6 * Math.cbrt(F / (us * s)); xf = 2.0715 * us / Math.sqrt(s); }
+    else { dh = F < 55 ? 21.425 * Math.pow(F, 0.75) / us : 38.71 * Math.pow(F, 0.6) / us; xf = F < 55 ? 49 * Math.pow(F, 0.625) : 119 * Math.pow(F, 0.4); }
+    return { us, F, hs, dh, xf, at: x => x >= xf ? dh : Math.min(dh, 1.6 * Math.cbrt(F * x * x) / us) };
+  }
+  function vert(he, sz, zi, st) {                                       // 地面受體的垂直項（含混合層反射）
+    if (st === 'EF') return 2 * Math.exp(-he * he / (2 * sz * sz));
+    if (he > zi) return 0;
+    if (sz / zi >= 1.6) return Math.sqrt(2 * Math.PI) * sz / zi;
+    let v = 0; for (let j = -3; j <= 3; j++) { const a = he + 2 * j * zi; v += Math.exp(-a * a / (2 * sz * sz)); }
+    return 2 * v;
+  }
+  // 建立給定氣象下的濃度函式；src：{e,n,q(g/s),road}；回傳 µg/m³
+  function plume(src, M) {
+    const a = M.dir * Math.PI / 180, wx = -Math.sin(a), wy = -Math.cos(a), st = M.st, R = rise(M.u, st);
+    const xvy = virt(st, 0, ROAD.sy0), xvz = virt(st, 1, ROAD.sz0), ur = windAt(M.u, ROAD.h, st), zi = M.zi || 1000;
+    return (e, n) => {
+      let c = 0;
+      for (let i = 0; i < src.length; i++) {
+        const s = src[i], dx = e - s.e, dy = n - s.n, x = dx * wx + dy * wy; if (x < 1) continue;
+        const y = Math.abs(dy * wx - dx * wy); if (y > 1.7 * x + 250) continue;
+        let sy, sz, he, us;
+        if (s.road) { sy = sig(st, x + xvy)[0]; if (y > 4 * sy) continue; sz = sig(st, x + xvz)[1]; he = ROAD.h; us = ur; }
+        else { const g = sig(st, x), dh = R.at(x), b = dh / 3.5; sy = Math.sqrt(g[0] * g[0] + b * b); if (y > 4 * sy) continue; sz = Math.sqrt(g[1] * g[1] + b * b); he = R.hs + dh; us = R.us; }
+        c += s.q / (2 * Math.PI * us * sy * sz) * vert(he, sz, zi, st) * Math.exp(-y * y / (2 * sy * sy));
+      }
+      return c * 1e6;
+    };
+  }
+  const arm2 = x => Math.min(0.9, Math.max(0.5, x > 1500 ? 0.5 : (((((-1.1723e-17 * x + 4.2795e-14) * x - 5.8345e-11) * x + 3.4555e-8) * x - 5.6062e-6) * x - 2.7383e-3) * x + 1.2441));
+  // 最不利氣象：36 風向 × 風速／穩定度組合；車流為白天尖峰，所以不含夜間才有的 E–F
+  const MET = [['AB', [1, 2, 3]], ['C', [1, 2, 3, 5, 8, 10]], ['D', [1, 2, 3, 5, 8, 10]]];
+  function worst(src, rc, zi, val) {
+    const best = rc.map(() => ({ v: -1 }));
+    for (const [st, us] of MET) for (const u of us) for (let d = 0; d < 360; d += 10) {
+      const f = plume(src, { dir: d, u, st, zi });
+      rc.forEach((r, i) => { const v = val(f(r[0], r[1])); if (v > best[i].v) best[i] = { v, dir: d, u, st }; });
+    }
+    return best;
+  }
+  function gatherRoad(list) {                                           // 同一 100 m 格內的路段併成一個體積源（排放加權中心）
+    const m = new Map(), C = ROAD.cell;
+    for (const { e, n, q } of list) { const k = Math.floor(e / C) + ',' + Math.floor(n / C), o = m.get(k) || { e: 0, n: 0, q: 0, road: true }; o.e += e * q; o.n += n * q; o.q += q; m.set(k, o); }
+    return [...m.values()].filter(o => o.q > 0).map(o => ({ e: o.e / o.q, n: o.n / o.q, q: o.q, road: true }));
+  }
+  // ---------- 噪音：線源切成點源做能量積分 ----------
+  const BETA = { 0: Math.PI, 0.5: 2.3963 };                             // ∫ds/(d²+s²)^((2+α)/2)·d^(1+α)
+  const shield = k => k ? Math.min(10, 5 + 1.5 * (k - 1)) : 0;
+  function noisePts(seg, NR, ds = 30) {
+    const P = [];
+    for (const [x1, y1, x2, y2, c] of seg) { const L = Math.hypot(x2 - x1, y2 - y1), k = Math.max(1, Math.ceil(L / ds)); for (let j = 0; j < k; j++) { const t = (j + 0.5) / k; P.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, L / k * c / NR]); } }
+    return P;
+  }
+  function mergePts(P, C = 20) {                                       // 重疊路段的點源併入 20 m 格（能量加權）
+    const m = new Map(); for (const [x, y, w] of P) { const k = Math.floor(x / C) + ',' + Math.floor(y / C), o = m.get(k) || [0, 0, 0]; o[0] += x * w; o[1] += y * w; o[2] += w; m.set(k, o); }
+    return [...m.values()].map(o => [o[0] / o[2], o[1] / o[2], o[2]]);
+  }
+  function unitE(p, x, y, al, rows) {                                   // 相對「15 m 處、全流量、無限長直線」的能量比
+    const r = Math.max(12.5, Math.hypot(p[0] - x, p[1] - y));
+    return p[2] * Math.pow(15, 1 + al) / (BETA[al] * Math.pow(r, 2 + al)) * Math.pow(10, -shield(rows) / 10);
+  }
+  // ---------- 振動：日本建設省提案式的增量形 ----------
+  const qstar = (Q1, Q2, M = 6, K = 12) => 500 / 3600 * (Q1 + K * Q2) / M;
+  const vibLL = q => 47 * Math.log10(Math.log10(Math.max(q, 10.01)));
+  // ---------- 旅行速率 ----------
+  const bpr = vc => 1 / (1 + 0.15 * Math.pow(vc, 4));
+  // ---------- 溫排水：二維深度平均平流擴散 ----------
+  // water: Uint8Array(N*N)，列由北（+y）往南；回傳單位源強度的一個潮週期序列
+  function* thermalGen(o) {
+    const { N, dx, water, src, U0, K, lam, frames = 36, cycles = 2 } = o, T = 12.42 * 3600, id = (i, j) => j * N + i;
+    // 1) 位流：φ 在開放邊界＝x，陸域無通量 → 沿堤繞流且連續
+    const phi = new Float64Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) phi[id(i, j)] = i * dx;
+    for (let it = 0; it < 500; it++) { if (it % 100 === 99) yield; for (let j = 0; j < N; j++) for (let i = 1; i < N - 1; i++) {
+      const c = id(i, j); if (!water[c]) continue; let s = 0, k = 0;
+      if (water[c - 1]) { s += phi[c - 1]; k++; } if (water[c + 1]) { s += phi[c + 1]; k++; }
+      if (j > 0 && water[c - N]) { s += phi[c - N]; k++; } if (j < N - 1 && water[c + N]) { s += phi[c + N]; k++; }
+      if (k) phi[c] += 1.85 * (s / k - phi[c]);
+    } }
+    const ux = new Float64Array(N * N), uy = new Float64Array(N * N);   // 格面速度（右、下），單位流速
+    let um = 1; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const c = id(i, j); if (!water[c]) continue;
+      if (i < N - 1 && water[c + 1]) ux[c] = (phi[c + 1] - phi[c]) / dx; if (j < N - 1 && water[c + N]) uy[c] = (phi[c + N] - phi[c]) / dx; um = Math.max(um, Math.abs(ux[c]) + Math.abs(uy[c])); }
+    // 2) 平流（van Leer 通量限制）＋擴散＋表面散熱
+    const steps = Math.ceil(T / Math.min(0.45 * dx / (U0 * um + 1e-9), 0.2 * dx * dx / K) / frames) * frames, dt = T / steps;
+    let A = new Float64Array(N * N); const F = new Float64Array(N * N), out = [], per = steps / frames;
+    const lim = (a, b) => a * b > 0 ? 2 * a * b / (a + b) : 0;
+    const sweep = (vel, off, U, edge) => {
+      F.fill(0);
+      for (let c = 0; c < N * N - off; c++) { if (!water[c] || !water[c + off] || (off === 1 && c % N === N - 1)) continue;
+        const v = vel[c] * U, l = c - off, r = c + 2 * off; let f;
+        if (v >= 0) { const g = l >= 0 && water[l] && edge(c) ? lim(A[c] - A[l], A[c + off] - A[c]) : 0; f = v * (A[c] + 0.5 * (1 - v * dt / dx) * g); }
+        else { const g = r < N * N && water[r] && edge(c + off + off - 1) ? lim(A[c + off] - A[c], A[r] - A[c + off]) : 0; f = v * (A[c + off] - 0.5 * (1 + v * dt / dx) * g); }
+        F[c] = f - K * (A[c + off] - A[c]) / dx;
+      }
+      for (let c = 0; c < N * N; c++) if (water[c]) A[c] += dt / dx * ((c >= off && (off > 1 || c % N) ? F[c - off] : 0) - F[c]);
+    };
+    const inner = c => c % N > 0 && c % N < N - 2, all = () => true, q = dt / (dx * dx), dec = Math.exp(-lam * dt);
+    for (let cy = 0; cy < cycles; cy++) for (let n = 0; n < steps; n++) {
+      const U = U0 * Math.sin(2 * Math.PI * (n + 0.5) / steps);
+      sweep(ux, 1, U, inner); sweep(uy, N, U, all);
+      for (const s of src) A[s] += q / src.length;                       // 單位源：1 ℃·m²/s
+      for (let c = 0; c < N * N; c++) A[c] *= dec;
+      for (let i = 0; i < N; i++) { A[id(i, 0)] = A[id(i, N - 1)] = A[id(0, i)] = A[id(N - 1, i)] = 0; }   // 開放邊界：外海背景
+      if ((n + 1) % per === 0) { if (cy === cycles - 1) out.push(Float32Array.from(A)); yield; }
+    }
+    return { out, dt, steps, um };
+  }
+  function thermal(o) { const g = thermalGen(o); let r; do r = g.next(); while (!r.done); return r.value; }
+  return { sig, rise, vert, plume, arm2, worst, gatherRoad, noisePts, mergePts, unitE, shield, qstar, vibLL, bpr, thermal, thermalGen, windAt, STACK, ROAD, PEXP, MET, BETA };
+})();
+/*SIM-END*/
+// ===== 各調控區塊的方法說明（問號按鈕）=====
+const HELP = (() => {
+  const B = { d: '<span class="bg">書件</span>', l: '<span class="bg l">文獻</span>', a: '<span class="bg a">假設</span>', c: '<span class="bg c">校正</span>' };
+  const T = (h, r) => `<div class="tw"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x => `<tr>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const P = r => `<h3>參數與資料來源</h3>` + T(['參數', '目前採用', '來源', '性質'], r.map(x => [x[0], x[1], x[2], B[x[3]]])) + `<p class="note">${B.d} 取自環評書件　${B.l} 引自文獻或技術手冊　${B.a} 書件未載，由本頁假設　${B.c} 為重現書件值而反推</p>`;
+  const E = (f, n) => `<div class="eq">${f}${n ? `<span>${n}</span>` : ''}</div>`;
+  const S = (t, h) => `<h3>${t}</h3>${h}`, U = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`, A = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const D2 = '第二次環差（1111083A）';
+  const L = {
+    isc: A('https://archive.epa.gov/epawaste/hazard/web/pdf/s0528.pdf', 'US EPA，ISC3 使用手冊第二冊：模式演算法'),
+    arm: A('https://gaftp.epa.gov/aqmg/SCRAM/models/preferred/aermod/ARM2_Development_and_Evaluation_Report-September_20_2013.pdf', 'ARM2 開發與評估報告（2013）'),
+    armt: A('https://gaftp.epa.gov/aqmg/SCRAM/models/preferred/aermod/AERMOD_NO2_Changes_TSD.pdf', 'US EPA，AERMOD NO₂ 技術支援文件'),
+    carb: A('https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2019/ogvatberth2019/appg.pdf', 'CARB，靠泊船舶健康風險評估附錄 G（2019）'),
+    s24: A('https://www.tceq.texas.gov/downloads/permitting/air/guidance/nsr/og-mod-pro.pdf', 'TCEQ，SCREEN3 平均時間換算係數'),
+    fhwa: A('https://rosap.ntl.bts.gov/view/dot/30259', 'FHWA-RD-77-108 公路交通噪音預測模式（1978）'),
+    row: A('https://wisconsindot.gov/rdwy/fdm/fd-23-15.pdf', 'WisDOT 設施手冊 23-15：建物遮蔽與地面修正'),
+    vib: A('https://www.nilim.go.jp/lab/bcg/siryou/tnn/tnn0714pdf/ks071419.pdf', '日本國總研資料第 714 號：汽車行駛振動'),
+    cur: A('https://handle.ncl.edu.tw/11296/x535rb', '高雄港第二港口水平海流監測（學位論文摘要）'),
+    tide: A('https://ir.lib.nycu.edu.tw/bitstream/11536/102333/1/RRPG9703-0040-2549706.pdf', '運輸研究所，97 年高雄港域波流場數值模擬及特性研究'),
+    osm: A('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), his: A('https://gis.sinica.edu.tw/tileserver/', '中研院臺灣百年歷史地圖'),
+  };
+  const src = a => S('參考資料', U(a));
+  return {
+    truck: v => ({ t: '貨櫃車模擬', h:
+      S('方法原理', `<p>以 OpenStreetMap 道路建立路網，用最短路徑法求出市區路口到第七貨櫃中心與洲際二期的 168 條路線。每台貨櫃車沿路線行駛，到碼頭裝卸後原路返回，再隨機抽下一條路線。車頭、第五輪與拖車後軸都取在路線上，所以轉彎時會折角。</p>`) +
+      S('軟體與模型', U(['書件：未使用微觀車流模擬。', '本頁：路徑以 Python NetworkX 的 Dijkstra 演算法事先算好；動畫由瀏覽器 three.js 執行。'])) +
+      S('分析公式', E('衍生量 = 車輛數 × 2,240 / 30　（PCU/hr）', '一台模擬車代表 74.7 PCU/hr，30 台等於書件「洲際交通評估」的衍生量') + E('V = V<sub>0</sub> / [1 + 0.15 (V/C)<sup>4</sup>]', 'BPR 函數：南星路、沿海二路的車速隨路段 V/C 下降')) +
+      P([['車輛數', `${v.n} 台（${v.pcu} PCU/hr）`, D2 + '表 6.4-6 的衍生量換算', 'd'], ['行車速度 V₀', `${v.V} km/h`, '滑桿設定；45 km/h 為噪音基準車速', 'a'], ['道路與路口', '2,714 段道路', L.osm, 'l'], ['路線權重', '港區道路 ×1.2', '讓路線優先走主要聯外道路', 'a'], ['碼頭作業時間', '10–30 分鐘，隨機', '示意', 'a'], ['BPR 係數', '0.15、4', '美國 Bureau of Public Roads 通用值', 'l']]) +
+      S('限制', U(['沒有模擬號誌、排隊、超車與車輛避讓，不能用來判斷路口延滯。', '橋樑與高架道路畫在同一高度。'])) }),
+    noise: v => ({ t: '交通、噪音與振動', h:
+      S('方法原理', `<p>三件事分開算：</p>` + U(['<b>服務水準：</b>背景尖峰流量加衍生量，除以道路容量得到 V/C，再對照等級。', '<b>噪音帶：</b>把每段路切成 30 m 的點源，逐一算到每個 25 m 網格的能量再相加。這樣會自動反映路段長度、轉彎和多條道路疊加。', '<b>振動：</b>用日本建設省的道路交通振動式，計算增加車流後的增量。'])) +
+      S('軟體與模型', T(['項目', '書件採用', '本頁採用'], [['噪音', 'Cadna-A', 'FHWA-RD-77-108 的距離、地面與遮蔽修正，改寫成能量積分'], ['振動', '書件表 6.2-16 的增量', '日本建設省提案式（增量形）'], ['交通', '表 6.4-6 的 V/C 判讀', '同書件，另以 BPR 推估速率']])) +
+      S('分析公式', E('V/C =（背景流量 + 衍生量）/ 容量') + E('L = 69.3 + 10 log(Q/2107) + 14.6 log(V/45) − ΔL + 10 log Σ E<sub>i</sub>', 'dB(A)；ΔL 為減噪措施，V 修正取自 FHWA 重車音能（24.6 log V）扣除車流密度（10 log V）') + E('E<sub>i</sub> = p<sub>i</sub>·Δs·15<sup>1+α</sup> / (B<sub>α</sub>·r<sup>2+α</sup>) · 10<sup>−A/10</sup>', 'p：該路段的車流占比；α：0 硬地、0.5 軟地；B₀＝π、B₀.₅＝2.396，使無限長直線在 15 m 處剛好等於基準值；A：建物遮蔽') + E('L<sub>10</sub> 增量 = 47 [log log Q*<sub>後</sub> − log log Q*<sub>前</sub>] + 12 log(V/45)', 'Q* = (500/3600)(Q₁ + 12 Q₂)/M，Q₁ 小型車、Q₂ 大型車、M 車道數')) +
+      P([['衍生交通量 Q', `${v.pcu} PCU/hr（${v.veh} 輛/hr）`, D2 + '表 6.4-6', 'd'], ['背景流量、容量', '四個測站', D2 + '表 6.4-1、6.4-6', 'd'], ['基準音量', '69.3 dB(A)，視為 15 m 處', D2 + '表 6.2-17 鳳北路口；15 m 為假設距離', 'c'], ['背景噪音、標準', '65.8–77.0、76 dB(A)', D2 + '表 6.2-5、6.2-17', 'd'], ['等級門檻', '0.37／0.70／0.80／0.92／1.00', '由表 6.4-6 的判讀結果歸納', 'd'], ['地面係數 α', String(v.al), 'FHWA：硬地 0、軟地 0.5', 'l'], ['建物遮蔽 A', '首排 5 dB，每多一排 +1.5，上限 10', L.row, 'l'], ['建物位置', '3,049 棟', L.osm, 'l'], ['減噪措施', `${v.mit} dB`, '滑桿設定，例如低噪音鋪面或隔音牆的整體效果', 'a'], ['振動 a、b', '47、12（平面道路）', L.vib, 'l'], ['大型車換算 K、車道數 M', '12、6', '沿用書件計算式；日本現行版為 13', 'd']]) +
+      S('與書件核對', `<p>車輛數設 28 台、45 km/h、減噪 0 dB 時，測站的 V/C 與合成音量等於書件表 6.4-6、6.2-17。振動式算出的增量和書件比較如下；差異大的測站以書件值校正。</p>` + T(['測站', '公式計算', '書件'], (v.vib || []).map(x => [x[0], x[1].toFixed(1) + ' dB', x[2].toFixed(1) + ' dB']))) +
+      S('限制', U(['測站音量沿用書件做法，把全部衍生量指派到每一站；噪音帶與受體值則依路線分配，兩者數字不同。', '沒有考慮地形、隔音牆幾何、反射、路面種類與氣象。', '噪音帶只含衍生的貨櫃車，不含背景車流與港區機具。'])) +
+      src([L.fhwa, L.row, L.vib]) }),
+    air: v => ({ t: '空品擴散', h:
+      S('方法原理', `<p>煙流離開煙囪後，會因高溫先抬升，再順風飄散。穩定風況下，濃度在橫向與垂直方向接近常態分布，這就是高斯煙流模式。本頁把 19 席船舶煙囪與道路體積源的貢獻逐一相加，得到地面小時增量。</p>`) +
+      S('軟體與模型', T(['', '模式', '氣象'], [['書件', 'ISCST3', '逐時氣象資料'], ['本頁', '自行撰寫，採 ISC3 都市模式的公式', '單一小時風向、風速、穩定度；另搜尋最不利組合'], ['現行常用', 'AERMOD', '逐時地面與探空資料']])) +
+      S('分析公式', E('C = Q / (2π u<sub>s</sub> σ<sub>y</sub> σ<sub>z</sub>) · V · exp(−y²/2σ<sub>y</sub>²)', '地面濃度；V 為垂直項') + E('V = 2 Σ<sub>j</sub> exp[−(h<sub>e</sub> + 2j z<sub>i</sub>)² / 2σ<sub>z</sub>²]', '地面與混合層頂反射，j = −3…3；σz/zi ≥ 1.6 改用均勻混合；穩定大氣（E–F）不計混合層頂') + E('u<sub>s</sub> = u<sub>10</sub> (h/10)<sup>p</sup>') + E('F = g v d² (T<sub>s</sub> − T<sub>a</sub>) / 4T<sub>s</sub>　　Δh = 21.425 F<sup>3/4</sup> / u<sub>s</sub>', 'Briggs 浮力抬升（中性與不穩定，F < 55）；穩定時 Δh = 2.6 [F/(uₛ s)]^(1/3)；未達最終高度前 Δh = 1.6 F^(1/3) x^(2/3)/uₛ') + E('NO₂ = NOx × R，　R = f(NOx)，0.5 ≤ R ≤ 0.9', 'ARM2 六次多項式，濃度愈高、轉換比愈低') + E('24 小時值 = 小時值 × 0.4', 'PM10 與日平均標準比較時使用')) +
+      T(['都市 Briggs 參數', 'σy', 'σz', 'p'], [['A–B', '0.32x(1+0.0004x)<sup>−½</sup>', '0.24x(1+0.001x)<sup>½</sup>', '0.15'], ['C', '0.22x(1+0.0004x)<sup>−½</sup>', '0.20x', '0.20'], ['D', '0.16x(1+0.0004x)<sup>−½</sup>', '0.14x(1+0.0003x)<sup>−½</sup>', '0.25'], ['E–F', '0.11x(1+0.0004x)<sup>−½</sup>', '0.08x(1+0.0015x)<sup>−½</sup>', '0.30']]) +
+      P([['目前氣象', v.wind, '滑桿設定', 'a'], ['煙囪頂風速 uₛ、抬升 Δh', `${v.us} m/s、${v.dh} m（有效高度 ${v.he} m）`, '由公式計算，F＝' + v.F, 'l'], ['船舶 NOx、PM10', `623.08、15.31 公噸/年（NOx 平均 ${v.qs} g/s）`, D2 + '表 6.1-11', 'd'], ['貨櫃車排放係數', 'NOx 12.98、PM10 0.637 g/km', D2 + '表 6.1-13，三期營業柴油大貨車', 'd'], ['煙囪', '高 43 m、內徑 0.5 m、618 K、16 m/s', L.carb, 'l'], ['19 席船位', '沿兩側碼頭線平均分布', '位置示意', 'a'], ['道路體積源', '100 m 一格；σy₀＝46.5、σz₀＝3.2、釋放高 3.4 m', 'ISC3 體積源算法；車高 4 m 為假設', 'l'], ['混合層高度', `${v.zi} m`, '滑桿設定；書件探空值未取得', 'a'], ['環境氣溫', '298 K', '約 25 ℃', 'a'], ['背景濃度', '鳳林國小、鳳北路路邊', D2 + '表 6.1-16', 'd'], ['岸電、零排放車', `${v.shore}%、${v.ev}%`, '情境設定：等比例扣除排放量', 'a']]) +
+      S('與書件核對', (v.worst && v.worst.length ? `<p>目前設定為 ${v.n} 台；書件的衍生量相當於 28 台，要比較時請把車輛數調到 28。</p>` + T(['受體', '本頁最不利', '書件 ISCST3'], v.worst.map(([n, w, a]) => { const x = v.pol === 'nox'; return [n, `${(x ? w.v : w.v * 0.4).toFixed(2)} ${x ? 'ppb' : 'µg/m³'}（${w.dir}°、${w.u} m/s、${w.st}）`, `${a[x ? 0 : 1][2]} ${x ? 'ppb' : 'µg/m³'}`]; })) : '<p>打開「空品擴散」後會自動計算。</p>') + '<p>沒有為了貼近書件而調整參數，所以兩者會有差距。以 28 台、其他參數為預設值計算，NO₂ 約為書件的 2 倍，PM10 約為 5–12 倍。PM10 差距較大，是因為把最不利的一小時直接換算成日平均。書件的排放源組成、逐時氣象與換算方式和本頁不同，比值只能當作合理性檢查。</p>') +
+      S('限制', U(['船舶用年平均排放率；實際靠泊集中的小時會更高。', '不含裝卸機具、拖船、進出港船舶、道路揚塵，也不含建物下洗、海陸風與地形。', 'PM10 只算引擎排氣。', '距離排放源 100 m 內的結果不可靠。', '最不利搜尋用白天尖峰車流，因此只掃描 A–D 級；夜間穩定大氣可用手動設定查看。'])) + src([L.isc, L.arm, L.armt, L.carb, L.s24]) }),
+    thermal: v => ({ t: '溫排水', h:
+      S('方法原理', `<p>電廠溫排水進入海中後，會隨潮流來回擺動，同時向外擴散，並從海面散熱。本頁在 6 × 6 km 範圍、60 m 網格上解二維平流擴散方程式，連續算兩個潮週期，播放第二個週期。</p><p>潮流用位流理論計算，會沿海堤與岸線繞行，不會穿過陸地。水陸範圍取自 OSM 現況底圖。</p>`) +
+      S('軟體與模型', U(['書件：引用溫升結果，見表 3.3-1；本頁未取得書件的模式設定。', '本頁：自行撰寫的有限體積法，平流用 van Leer 通量限制，減少數值擴散。', '同類案件的正式評估通常使用 MIKE 21/3 或 Delft3D 等水動力模式。'])) +
+      S('分析公式', E('∂T/∂t + ∇·(uT) = K∇²T − λT + S', 'T：溫升；S：排放口熱源') + E('u = U(t) ∇φ　　∇²φ = 0　　U(t) = U<sub>0</sub> sin(2πt / 12.42 h)', '岸線無通量，外海邊界溫升為 0') + E('λ = K<sub>s</sub> / (ρ c<sub>p</sub> h)', '海面散熱') + E('熱負荷 = ρ c<sub>p</sub> h S', '由校正結果反推')) +
+      P([['500 m 處最大溫升', `${v.t500} ℃`, D2 + '表 3.3-1，或原評估書方案三', 'd'], ['潮流振幅 U₀', `${v.U} m/s（參考值 0.25）`, L.cur + ' 測得平均流速 6–17 cm/s；正弦潮流的平均為 0.64 U₀', 'l'], ['潮流方向', '漲潮東南、退潮西北', L.tide, 'l'], ['擴散係數 K', `${v.K} m²/s（參考值 5）`, '近岸常用量級', 'a'], ['羽流厚度 h', '3 m', '假設溫水浮在表層', 'a'], ['表面散熱 Kₛ', '40 W/m²K', '常用量級', 'a'], ['排放強度', v.mw, '在參考條件下反推，使 500 m 最大溫升等於書件值', 'c'], ['排放口位置', '南海堤側', '依書件文字判讀，沒有座標', 'a']]) +
+      S('怎麼看', `<p>切換書件版本時，會重新校正排放強度。調整潮流或 K 時，排放強度固定不變，因此溫升會真的改變。目前條件下 500 m 最大溫升為 ${v.tmax}，放流標準為 4 ℃。</p>`) +
+      S('限制', U(['校正使 500 m 溫升等於書件值，所以這個數字不是獨立驗證；有意義的是羽流形狀、範圍和改變條件後的趨勢。', '反推熱負荷隨羽流厚度假設等比例改變，請和電廠實際設計值比對。', '沒有模擬垂直分層、風驅流、波浪與水深變化。', '原環評版本也使用現況岸線。', '範圍外流出的溫水不會再流回。'])) + src([L.cur, L.tide]) }),
+    carbon: v => ({ t: '引進產業與碳排', h:
+      S('方法原理', '<p>採活動數據乘排放係數的盤查方法。年排放包含用電與用水，減量包含屋頂光電與綠化固碳，兩者相減為淨排放。畫面上的累計值，是把年排放量依模擬時間攤提。</p>') +
+      S('軟體與模型', U(['書件：排放係數法，非模擬軟體。', '本頁：直接使用書件年排放量，再依階段與電網係數換算。'])) +
+      S('分析公式', E('淨排放 = k·E<sub>用電</sub> + E<sub>用水</sub> − k·R<sub>光電</sub> − R<sub>綠化</sub>', 'k：電網排碳係數相對書件的倍數；電網變乾淨時，用電排放與光電減量會一起下降') + E('累計 = 年淨排放 × 模擬秒數 / 31,536,000')) +
+      P([['用電排放', '25,193 公噸 CO₂e/年', D2 + '表 6.1-19、6.1-20', 'd'], ['用水排放', '35.7 公噸/年', '同上', 'd'], ['屋頂光電', '3,378／243／1,179 kWp，減 1,971／142／688 公噸/年', D2 + ' 6.1 節四', 'd'], ['綠化固碳', '28.4 公噸/年', D2 + '，大喬木 306、小喬木 170、灌木 400 株', 'd'], ['電網係數倍數 k', `${v.grid}%`, '情境設定；100% 為書件值', 'a'], ['階段', `第 ${v.phase} 階段`, '用電量書件未分期，各階段都用全廠值', 'a']]) +
+      S('核對', '<p>三期光電每 kWp 每年減碳都約 0.58 公噸（1,971÷3,378、142÷243、688÷1,179），彼此一致。</p>') +
+      S('限制', U(['只涵蓋營運期用電與用水，不含製程、運輸、船舶、施工與建材蘊含碳。', '書件只有 CO₂ 換算，委員會要求補充的 CH₄、N₂O 尚未納入。'])) }),
+    mon: () => ({ t: '季監測資料', h:
+      S('方法原理', '<p>這一區是實測資料，沒有模擬。柱高等於測值除以標準，讓不同單位的測項可以放在一起比較。</p>') +
+      S('軟體與模型', '<p>沒有使用模式。數值由書件表格整理成 57 組時間序列。</p>') +
+      S('分析公式', E('柱高 = 320 m × 測值 / 標準', '沒有標準的測項，改除以歷季最大值') + E('超標：測值 > 上限，或 < 下限（例如溶氧、pH）', '橘色：達上限標準的 80% 以上')) +
+      P([['空氣品質', '鳳林國小、鳳北路路邊', D2 + '表 6.1-2', 'd'], ['噪音', '三站', D2 + '表 6.2-5', 'd'], ['振動', '三站', D2 + '表 6.2-6', 'd'], ['海域水質', '10m-1 表層與中層', D2 + '表 6.3-1、6.3-2', 'd'], ['期間', '106Q1–111Q1，共 21 季', '高雄港洲際貨櫃中心環境監測計畫', 'd']]) +
+      S('限制', U(['空品為每季監測期間的最大值，不是全年統計。', '低於偵測極限的測值，以極限值作圖並標「<」。', '沒有判斷超標原因，超標不等於由本計畫造成。', '點位由圖面判讀，誤差約 ±50 m。'])) }),
+    era: () => ({ t: '開發前地貌比較', h:
+      S('方法原理', '<p>把歷史地形圖裁切到同一範圍，再與現況底圖疊合。海域依水色辨識後，重畫成動態海面。</p>') +
+      S('資料來源', U(['民國 82 年：經建 2 版地形圖。', '民國 90 年：經建 3 版地形圖。', `兩者比例尺為 1:25,000，由內政部測製，取自${L.his}。`, `現況：${L.osm}。`])) +
+      S('限制', U(['地形圖出版年不等於測繪年。', '只有平面圖，沒有當年的高程與建物。', '水色辨識可能把少數藍色圖例當成海面。'])) }),
+    view: () => ({ t: '景觀視點', h:
+      S('方法原理', '<p>把相機放在受體位置的觀看高度，高程放大改為 1 倍，用正確比例看新增量體的視覺影響。勾選「隱藏新增開發物件」可以比較開發前後。</p>') +
+      P([['觀看高度', '頂樓 15 m、海岸 1.7 m、漁船 4 m、防波堤 6 m', '依位置假設', 'a'], ['船舶尺寸', '330 × 48 m', '大型貨櫃輪量級', 'a'], ['建物高度', '依類型隨機', 'OSM 多數沒有樓高', 'a']]) +
+      S('限制', U(['沒有地形起伏與行道樹，實際可見程度可能較低。', '不能取代現地拍照的景觀模擬圖。'])) }),
+    ve: v => ({ t: '高程放大', h:
+      S('方法原理', `<p>只把原規劃模型的垂直方向放大，目前是 ${v.ve} 倍。建物、船舶、起重機與貨櫃車不受影響。</p>`) + E('畫面高度 = 實際高程 × 放大倍數') +
+      P([['港池與航道', '−16.5 m', '原評估書第 5 章', 'd'], ['海床等深線', '−2 至 −20 m', '原評估書圖 5.2-5', 'd'], ['新生地高程', '+5 m', '假設', 'a']]) }),
+    eco: v => ({ t: '生態與水下生物', h:
+      S('方法原理', '<p>海域測站採 BACI 設計：同時比較施工前後，以及衝擊區與對照區。對照區用來扣除季節與海況的共同變動。</p>') +
+      E('影響量 =（衝擊區<sub>後</sub> − 衝擊區<sub>前</sub>）−（對照區<sub>後</sub> − 對照區<sub>前</sub>）') +
+      P([['衝擊區、對照區', '出港處、10米-2', D2 + ' 7.2 節', 'd'], ['水下物種', '10 種', '第一次環差（1000333A）2.7 節', 'd'], ['植栽數量', '大喬木 306、小喬木 170、灌木 400', D2, 'd'], ['生物放大', `${v.mag} 倍`, '為了看得見', 'a']]) +
+      S('限制', U(['沒有取得物種數量資料，因此本頁沒有計算影響量。', '採樣點在港外；生物放在港池只是示意，數量與位置不代表密度。'])) }),
+  };
+})();
 {
 const stage = document.getElementById('stage');
 const XF = {"theta": -0.924645624917273, "tx": 28.331647755615677, "ty": -37.567743538648756, "lat0": 22.538521994589185, "lon0": 120.29325485229492, "kx": 102817.6046030432, "ky": 110574, "mapE0": -2003.2536144639707, "mapN0": 3475.2306456498804, "mapE1": 9998.618260738675, "mapN1": -7522.878911983756};
@@ -233,15 +483,15 @@ const LAYERS = [
   { k: 'road', n: 'OSM 道路', c: '#3a3a3a', t: () => false },
   { k: 'truck', n: '貨櫃車', c: '#c0392b', t: () => false },
   { k: 'bldg', n: '建築量體（OSM）', c: '#d9d4c7', t: () => false },
-  { k: 'cship', n: '貨櫃輪與岸邊起重機', c: '#1c2c4c', t: () => false },
+  { k: 'cship', n: '貨櫃輪、起重機與堆場', c: '#1c2c4c', t: () => false },
   { k: 'fish', n: '外海漁船', c: '#f4f1e8', t: () => false },
   { k: 'stn', n: '監測站（交通、噪音、振動）', c: '#141414', t: () => false },
   { k: 'rcpt', n: '敏感受體（學校、路邊）', c: '#7b3fa0', t: () => false },
   { k: 'los', n: '路段服務水準（雙向）', c: '#fdae61', t: () => false },
-  { k: 'nz', n: '衍生交通噪音帶', c: '#f0a04b', t: () => false },
-  { k: 'air', n: '空品擴散（示意）', c: '#e31a1c', t: () => false },
+  { k: 'nz', n: '衍生交通噪音帶', c: '#4059ad', t: () => false },
+  { k: 'air', n: '空品擴散與煙流', c: '#e31a1c', t: () => false },
   { k: 'wind', n: '風向粒子', c: '#ffffff', t: () => false },
-  { k: 'th', n: '溫排水羽流', c: '#f03b20', t: () => false },
+  { k: 'th', n: '溫排水羽流', c: '#ae017e', t: () => false },
   { k: 'eco', n: '海域生態與水質測站（BACI）', c: '#f5b700', t: () => false },
   { k: 'fac', n: '引進產業廠區（A6-B）與屋頂光電', c: '#1d3557', t: () => false },
   { k: 'leco', n: '陸域生態範圍與規劃植栽', c: '#3f7f3a', t: () => false },
@@ -270,9 +520,10 @@ const INFO = [
   [/^CSHIP/, '貨櫃輪（示意）', '約 330 m × 48 m 的貨櫃輪，甲板貨櫃隨機堆疊 2–7 層，依實際比例繪製（不受車輛放大影響）。停泊位置依 OSM 現況岸線，船名與船公司不代表真實船舶。'],
   [/^TUG/, '拖船與領港船（示意）', '示意大型貨櫃輪靠離碼頭時的協助作業。書件沒有船隻配置，數量與航跡為假設。'],
   [/^CRANE/, '岸肩橋式起重機（示意）', '軌距 30 m、吊桿外伸跨過船身，示意貨櫃裝卸作業。'],
+  [/^YARD/, '貨櫃堆場（示意）', '第七貨櫃中心的堆場與門型機。堆場區塊依 OSM 場區道路方向排列；貨櫃高度與顏色隨機，不代表實際儲量。'],
   [/^FISH/, '漁船（示意）', '外海作業的漁船，約 18 m 長，低速繞圈；位置為示意，畫面依「車輛放大」倍數放大。'],
-  [/^IMP_AIRMAX/, '空品最大增量位置', '目前風向、風速與穩定度下，網格（150 m）上地面增量最大的位置。'],
-  [/^IMP_TH/, '溫排水排放口', '大林電廠溫排水排放口。位置依書件文字示意（未取得座標）；羽流為校正到報告 500 m 溫升值的示意場，隨潮流沿岸擺動。'],
+  [/^IMP_AIRMAX/, '空品最大增量位置', '目前風向、風速與穩定度下，網格（75 m）上地面增量最大的位置。'],
+  [/^IMP_TH/, '溫排水排放口', '大林電廠溫排水排放口。位置依書件文字示意（未取得座標）；羽流由二維平流擴散方程式求解，排放強度校正到報告的 500 m 溫升值，隨潮流沿岸擺動。'],
   [/^IMP_WQ/, '海域水質測站', '施工期間環境監測計畫的海域水質測站（表 7.2-1、圖 7.2-2），位置由圖面判讀，誤差約 ±50 m。'],
   [/^IMP_TREE/, '規劃植栽', '廠區綠地約 19,000 m²：大喬木 306 株、小喬木 170 株、灌木 400 株，以臺灣原生種為限（瓊崖海棠、大葉山欖、苦楝、黃槿等），每年固碳約 28.4 公噸 CO₂e。排列位置為示意。'],
   [/^IMP_LOS/, '路段服務水準', '南星路與沿海二路兩側色帶：各對應最近的交通監測站，右側帶是沿該方向行駛的車流。顏色依（尖峰流量＋衍生量）÷ 容量的 V/C 分級，分級門檻依報告表 6.4-6 的判讀結果。'],
@@ -288,10 +539,21 @@ stage.prepend(renderer.domElement);
 const css = new CSS2DRenderer({ element: document.getElementById('labels') });
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#cfdbe6');
 scene.fog = new THREE.Fog('#cfdbe6', 12000, 32000);
-scene.add(new THREE.HemisphereLight('#eef4fb', '#6b6450', 1.6));
-const sun = new THREE.DirectionalLight('#fff6e8', 2.2); sun.position.set(-3000, 6000, 4000); scene.add(sun);
+scene.add(new THREE.HemisphereLight('#e6f0fb', '#7d745f', 1.35));
+const SUND = new THREE.Vector3(-3000, 6000, 4000).normalize();
+const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.position.copy(SUND).multiplyScalar(8000); scene.add(sun, sun.target);
+const coarse = matchMedia('(pointer: coarse)').matches;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+sun.castShadow = !coarse; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.near = 500; sun.shadow.camera.far = 16000; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.6;
+// 天空：地平線到天頂的漸層與太陽光暈
+const sky = new THREE.Mesh(new THREE.SphereGeometry(45000, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { uS: { value: SUND } },
+  vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform vec3 uS; varying vec3 vD; void main() { vec3 d = normalize(vD); float h = clamp(d.y, 0.0, 1.0);
+    vec3 c = mix(vec3(0.812, 0.859, 0.902), vec3(0.36, 0.56, 0.78), pow(h, 0.55)); float s = max(dot(d, uS), 0.0);
+    c += vec3(1.0, 0.92, 0.78) * (pow(s, 350.0) * 0.8 + pow(s, 12.0) * 0.12); gl_FragColor = vec4(c, 1.0); }` }));
+sky.renderOrder = -10; sky.raycast = () => {}; sky.frustumCulled = false; scene.add(sky);
+
 
 const camera = new THREE.PerspectiveCamera(36, 1, 4, 60000);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -311,8 +573,20 @@ const VIEWS = {
   ctl: [new THREE.Vector3(3900, 2500, 6500), new THREE.Vector3(3916, 0, 3693)],
   fac: [new THREE.Vector3(1700, 900, 200), new THREE.Vector3(2680, 0, -660)],
 };
+// 分析視角：只留相關的分析圖層，離開時還原
+const FOCUS = {
+  air: { on: ['air', 'wind'], off: ['th', 'nz', 'los', 'mon', 'eco', 'leco'] }, th: { on: ['th'], off: ['air', 'wind', 'nz', 'los', 'mon', 'leco'] },
+  imp: { on: ['stn', 'rcpt', 'los', 'nz'], off: ['air', 'wind', 'th', 'mon', 'eco'] }, eco: { on: ['eco'], off: ['air', 'wind', 'nz', 'th', 'los', 'mon'] },
+};
+let foSaved = null;
+function foRestore() { if (!foSaved) return; const s = foSaved; foSaved = null; for (const x in s) setLayer(x, s[x]); }
+function foEnter(k) {
+  const F = FOCUS[k]; if (!F) return; foSaved = {};
+  for (const [ks, v] of [[F.on, true], [F.off, false]]) for (const x of ks) { foSaved[x] = lyrEl.querySelector(`input[data-k=${x}]`).checked; setLayer(x, v); }
+}
 let tween = null, uwSaved = null;
 function go(k) {
+  foRestore();
   const [p, t] = VIEWS[k];
   tween = { p0: camera.position.clone(), t0: controls.target.clone(), p, t, s: performance.now() };
   const UW = ['water', 'map', 'bed', 'bio', 'air', 'nz', 'wind', 'th', 'los', 'stn', 'rcpt', 'mon', 'eco'];
@@ -326,6 +600,7 @@ function go(k) {
     if (!uwSaved.map) setLayer('map', true);
     uwSaved = null;
   }
+  foEnter(k);
   document.querySelectorAll('.views button').forEach(b => b.classList.toggle('on', b.dataset.v === k));
 }
 camera.position.copy(VIEWS.oblique[0]); controls.target.copy(VIEWS.oblique[1]);
@@ -404,15 +679,26 @@ void main() {
   vec3 c1, c2; float w1 = waterOf(tMap, tuv, px, c1), w2 = w1; c2 = c1;
   if (uMix > 0.001) w2 = waterOf(tMapH, tuv, px, c2);
   vec3 c = mix(c1, c2, uMix); float wat = mix(w1, w2, uMix);
-  if (!inside) { if (uv.x > 0.0 && uv.y > 0.0) discard; wat = 1.0; }   // 地圖外只往西側與南側（外海）延伸
+  bool off = false; if (!inside) { if (uv.x > 0.0 && uv.y > 0.0) { off = true; wat = 0.0; c = vec3(0.70, 0.68, 0.62); } else wat = 1.0; }   // 外海往西、南延伸；內陸範圍外以素色表示無資料
   vec3 V = normalize(cameraPosition - vW);
   float dist = length(cameraPosition - vW);
   vec3 col = mix(c, ocean(en, V, dist), wat);
   gl_FragColor = vec4(col, uOpacity);
+  float edge = off ? smoothstep(0.0, 2600.0, length(max(vec2(0.0), max(uRect.xy - en, en - uRect.zw)))) : 0.0;
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, edge * 0.92);
 #include <fog_fragment>
 }`;
+// OSM 底圖的水域遮罩（溫排水求解用）：與海面著色器用同一個水域色判斷
+let osmMask = null; const osmWait = [];
+function osmReady(img) {
+  const c = document.createElement('canvas'), W = c.width = 1360, H = c.height = 1254, x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H), L = v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  for (let i = 0; i < W * H; i++) m[i] = Math.hypot(L(d[i * 4]) - 0.402, L(d[i * 4 + 1]) - 0.651, L(d[i * 4 + 2]) - 0.730) < 0.09 ? 1 : 0;
+  osmMask = (e, n) => { const i = Math.floor((e - XF.mapE0) / (XF.mapE1 - XF.mapE0) * W), j = Math.floor((XF.mapN0 - n) / (XF.mapN0 - XF.mapN1) * H); return i < 0 || j >= H ? 1 : i >= W || j < 0 ? 0 : m[j * W + i]; };
+  osmWait.forEach(f => f());
+}
 const mapMat = new THREE.ShaderMaterial({
   uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { tMap: { value: null }, tMapH: { value: null }, uMix: { value: 0 }, uTime: { value: 0 }, uOpacity: { value: 1 },
     uRect: { value: new THREE.Vector4(XF.mapE0, XF.mapN1, XF.mapE1, XF.mapN0) }, uSun: { value: new THREE.Vector3(-3000, 6000, 4000).normalize() } }]),
@@ -422,7 +708,7 @@ const mapMat = new THREE.ShaderMaterial({
 const mapMesh = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), mapMat);
 mapMesh.rotation.x = -Math.PI / 2; mapMesh.position.set((XF.mapE0 + XF.mapE1) / 2, 0.8, -(XF.mapN0 + XF.mapN1) / 2);
 mapMesh.userData.pick = 'OSM'; mapMesh.renderOrder = 1; mapMesh.visible = false; scene.add(mapMesh);
-new THREE.TextureLoader().load('osm.jpg', tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; mapMat.uniforms.tMap.value = tx; mapMesh.visible = groups.map ? lyrEl.querySelector('input[data-k=map]').checked : true; });
+new THREE.TextureLoader().load('osm.jpg', tx => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; mapMat.uniforms.tMap.value = tx; osmReady(tx.image); mapMesh.visible = groups.map ? lyrEl.querySelector('input[data-k=map]').checked : true; });
 const groups = Object.fromEntries(LAYERS.map(l => [l.k, []]));
 groups.map.push(mapMesh);
 const labels = [];
@@ -464,7 +750,7 @@ function setLayer(k, on) {
   const cb = lyrEl.querySelector(`input[data-k=${k}]`); if (cb) cb.checked = on;
   lyrCount();
 }
-lyrEl.addEventListener('change', e => { const k = e.target.dataset.k; if (k) setLayer(k, e.target.checked); });
+lyrEl.addEventListener('change', e => { const k = e.target.dataset.k; if (k) { if (foSaved) delete foSaved[k]; setLayer(k, e.target.checked); } });
 document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
 const ve = document.getElementById('ve'), vev = document.getElementById('vev');
 const mo = document.getElementById('mo'), mov = document.getElementById('mov');
@@ -496,7 +782,7 @@ function onModel(g) {
     const c = new CSS2DObject(d); c.position.set(p.x, 120, p.z); scene.add(c); labels.push(c);
   });
   document.getElementById('load').remove();
-  setLayer('water', false); setLayer('bed', false); setLayer('ctx', false);
+  setLayer('water', false); setLayer('bed', false); setLayer('ctx', false); setLayer('ship', false);
   modelMeshes = []; modelG.traverse(o => { if (o.isMesh && !/示意船|海面/.test(o.name)) { o.material = o.material.clone(); o.material.transparent = true; modelMeshes.push(o); } }); setModelOpacity(+mt.value / 100);
 }
 async function loadModel() {
@@ -568,20 +854,31 @@ function baseY() { return LAND_TOP * (+ve.value); }
 const bldgG = new THREE.Group(); scene.add(bldgG);
 const shipG = new THREE.Group(); scene.add(shipG);
 const impG = new THREE.Group(); scene.add(impG);
-function updateBase() { const b = baseY(); mapMesh.position.y = b + 0.4; roadG.position.y = b; bldgG.position.y = b; shipG.position.y = b; impG.position.y = b; }
-const RCOL = { motorway: 0xd9822b, motorway_link: 0xd9822b, primary: 0x2f2f2f, primary_link: 0x2f2f2f, tertiary: 0x444444, tertiary_link: 0x444444, unclassified: 0x555555, service: 0x666666, residential: 0x777777, living_street: 0x777777 };
+function updateBase() { const b = baseY(); mapMesh.position.y = b + 0.4; roadG.position.y = b; bldgG.position.y = b; shipG.position.y = b; impG.position.y = b; shPlane.position.y = b + 0.46; }
+const shPlane = new THREE.Mesh(new THREE.PlaneGeometry(XF.mapE1 - XF.mapE0, XF.mapN0 - XF.mapN1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }));
+shPlane.position.set((XF.mapE0 + XF.mapE1) / 2, 0.5, -(XF.mapN0 + XF.mapN1) / 2); shPlane.receiveShadow = true; shPlane.renderOrder = 1.5; shPlane.raycast = () => {}; scene.add(shPlane);
+const RCOL = { motorway: 0xc98a4a, motorway_link: 0xc98a4a, primary: 0x74757a, primary_link: 0x74757a, tertiary: 0x7f8084, tertiary_link: 0x7f8084, unclassified: 0x898a8c, service: 0x959694, residential: 0x9b9b98, living_street: 0x9b9b98 };
 let ROUTES = [], WID = {};
-function ribbons(list, y) {
+function ribbons(list, y) {   // 轉折處用斜接，避免路口與彎道出現缺角
   const pos = [], idx = []; let v = 0;
   for (const { p, w } of list) {
-    for (let i = 0; i < p.length - 1; i++) {
-      const [x1, y1] = p[i], [x2, y2] = p[i + 1]; const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 0.1) continue;
-      const nx = -dy / L * w / 2, ny = dx / L * w / 2;
-      pos.push(x1 + nx, y, -(y1 + ny), x1 - nx, y, -(y1 - ny), x2 + nx, y, -(y2 + ny), x2 - nx, y, -(y2 - ny));
-      idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); v += 4;
-    }
+    const q = p.filter((a, i) => !i || Math.hypot(a[0] - p[i - 1][0], a[1] - p[i - 1][1]) >= 0.1); if (q.length < 2) continue;
+    const nm = q.slice(1).map((b, i) => { const dx = b[0] - q[i][0], dy = b[1] - q[i][1], L = Math.hypot(dx, dy); return [-dy / L, dx / L]; });
+    q.forEach((a, i) => {
+      const n0 = nm[Math.max(0, i - 1)], n1 = nm[Math.min(nm.length - 1, i)]; let mx = n0[0] + n1[0], my = n0[1] + n1[1]; const L = Math.hypot(mx, my);
+      if (L < 0.2) { mx = n1[0]; my = n1[1]; } else { mx /= L; my /= L; }
+      const k = Math.min(2, 1 / Math.max(0.3, mx * n1[0] + my * n1[1])) * w / 2;
+      pos.push(a[0] + mx * k, y, -(a[1] + my * k), a[0] - mx * k, y, -(a[1] - my * k));
+      if (i) idx.push(v - 2, v - 1, v, v - 1, v + 1, v); v += 2;
+    });
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const nr = new Float32Array(pos.length); for (let i = 1; i < nr.length; i += 3) nr[i] = 1; g.setAttribute('normal', new THREE.BufferAttribute(nr, 3)); return g;
+}
+function dashes(roads, y) {   // 車道虛線：4 m 線、6 m 間隔
+  const L = [];
+  for (const { p } of roads) { let s = 0; for (let i = 0; i < p.length - 1; i++) { const [x1, y1] = p[i], [x2, y2] = p[i + 1], l = Math.hypot(x2 - x1, y2 - y1); let t = (10 - s % 10) % 10; for (; t + 4 <= l; t += 10) L.push({ w: 0.3, p: [[x1 + (x2 - x1) * t / l, y1 + (y2 - y1) * t / l], [x1 + (x2 - x1) * (t + 4) / l, y1 + (y2 - y1) * (t + 4) / l]] }); s += l; } }
+  return ribbons(L, y);
 }
 fetch('roads.json').then(r => r.json()).then(d => {
   WID = d.widths; ROUTES = d.routes.map(r => prep(r.p, r)).filter(r => r.L > 300);
@@ -590,10 +887,11 @@ fetch('roads.json').then(r => r.json()).then(d => {
   const order = ['service', 'residential', 'living_street', 'unclassified', 'tertiary_link', 'tertiary', 'primary_link', 'primary', 'motorway_link', 'motorway'];
   order.forEach((c, i) => {
     if (!by[c]) return;
-    const m = new THREE.Mesh(ribbons(by[c], ROAD_Y + i * 0.15), new THREE.MeshBasicMaterial({ color: RCOL[c] || 0x666666, side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(ribbons(by[c], ROAD_Y + i * 0.15), new THREE.MeshLambertMaterial({ color: RCOL[c] || 0x666666, side: THREE.DoubleSide })); m.receiveShadow = true;
     m.userData.pick = 'ROAD_' + c; roadG.add(m); groups.road.push(m);
   });
-  setTrucks(+tc.value);
+  const mk = new THREE.Mesh(dashes(d.roads.filter(r => /^(motorway|primary|tertiary)$/.test(r.c)), ROAD_Y + 1.75), new THREE.MeshLambertMaterial({ color: 0xf4f0dc, side: THREE.DoubleSide })); mk.receiveShadow = true; roadG.add(mk); groups.road.push(mk); mk.visible = lyrEl.querySelector('input[data-k=road]').checked;
+  setTrucks(+tc.value); tagRoutes();
 }).catch(e => console.error('roads', e));
 function prep(p, meta) {
   const c = [0]; for (let i = 1; i < p.length; i++) c.push(c[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
@@ -654,6 +952,22 @@ function containerMats(hex) {   // 程序產生的波紋板與櫃門貼圖
 }
 const CABS = [0xc0392b, 0x1f5fa8, 0xe8e6df, 0x2e7d4f, 0xf2b705];
 const BOXES = [0x2e7d4f, 0x1f5fa8, 0xb03a2e, 0xd98e04, 0x6d6d6d, 0x5b3f8c, 0x0f7c8a];
+// 背景計算每次占用的時間：畫面愈慢，每次多算一點，避免總時間過長
+let frameMs = 16; const jobMs = () => Math.min(120, Math.max(12, frameMs * 0.6));
+// 行車速度與路段速率：南星路、沿海二路依 V/C 用 BPR 函數減速
+let TV = 45, COR = null, SPD = null;
+function tagRoutes() {
+  if (!COR || !ROUTES.length) return;
+  const pt = []; for (const { st, p } of COR) for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 40)); for (let j = 0; j < k; j++) pt.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k, st]); }
+  const G = new Map(), key = (x, y) => Math.floor(x / 60) + ',' + Math.floor(y / 60); for (const q of pt) { const k = key(q[0], q[1]); G.has(k) || G.set(k, q[2]); }
+  for (const r of ROUTES) r.tg = r.p.slice(1).map((b, i) => { const a = r.p[i], s = G.get(key((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)); return s == null ? null : [s, b[0] > a[0] ? 0 : 1]; });
+}
+function roadSpd(t) {
+  if (!SPD || !t.r.tg) return 1; const s = t.dir > 0 ? t.s : t.r.L - t.s; let lo = 0, hi = t.r.c.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (t.r.c[m] <= s) lo = m; else hi = m; }
+  const g = t.r.tg[lo]; return g ? SPD[g[0]][t.dir > 0 ? g[1] : 1 - g[1]] : 1;
+}
+document.getElementById('tv').addEventListener('input', e => { TV = +e.target.value; document.getElementById('tvv').textContent = TV + ' km/h'; if (window.__impUpdate) window.__impUpdate(); });
 const trucks = [], tc = document.getElementById('tc'), tcv = document.getElementById('tcv'), sp = document.getElementById('sp'), spv = document.getElementById('spv'), vs = document.getElementById('vs'), vsv = document.getElementById('vsv');
 let done = 0, paused = false, follow = -1;
 function newTrip(t) {
@@ -662,7 +976,7 @@ function newTrip(t) {
 }
 function makeTruck(i) {
   const g = new THREE.Group(), tr = new THREE.Group(), tl = new THREE.Group();
-  const add = (grp, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.pick = 'TRUCK'; grp.add(m); return m; };
+  const add = (grp, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.userData.pick = 'TRUCK'; m.castShadow = true; grp.add(m); return m; };
   const paint = new THREE.MeshLambertMaterial({ color: CABS[i % CABS.length] });
   // 曳引車
   for (const k of ['cab', 'fairing', 'sleeper']) add(tr, TG[k], paint);
@@ -684,7 +998,7 @@ function makeTruck(i) {
   add(box, TG.cont, containerMats(BOXES[(i * 3) % BOXES.length]));
   for (const x of [1.13, -1.13]) for (const y of [1.55, 3.94]) for (const z of [0.5, -11.5]) add(box, TG.casting, MT.dark, x, y, z);
   g.add(tr, tl);
-  const t = { g, tr, tl, box, id: i + 1, v: 12.5 * (0.85 + Math.random() * 0.3) };
+  const t = { g, tr, tl, box, id: i + 1, v: 0.85 + Math.random() * 0.3 };
   newTrip(t); t.s = Math.random() * t.r.L * 0.9;   // 開場就分散在路上
   g.userData.truck = t; scene.add(g); groups.truck.push(g);
   g.visible = lyrEl.querySelector('input[data-k=truck]').checked;
@@ -716,7 +1030,7 @@ function stepTrucks(dt) {
     if (!paused) {
       if (t.state === 'work') { t.wait -= dt * k; if (t.wait <= 0) { t.state = 'out'; t.dir = -1; t.s = 0; t.box.visible = !t.inLoaded; } }
       else {
-        t.s += t.v * dt * k;
+        t.s += t.v * TV / 3.6 * roadSpd(t) * dt * k;
         if (t.s >= t.r.L) {
           if (t.state === 'in') { t.state = 'work'; t.wait = 600 + Math.random() * 1200; t.s = t.r.L; }
           else { done++; newTrip(t); }
@@ -742,31 +1056,56 @@ updateBase();
 // ===== 建築量體 =====
 const BCOL = { house: 0xe3d9c6, detached: 0xe3d9c6, residential: 0xddd3c2, apartments: 0xd2c9b8, dormitory: 0xd2c9b8, commercial: 0xc9cdd3, retail: 0xc9cdd3, office: 0xbfc6cf,
   school: 0xe0cfb4, university: 0xe0cfb4, industrial: 0xb9bec2, warehouse: 0xb3b8bc, storage_tank: 0xe8e8e4, gasometer: 0xdcdcd6, service: 0xc4c4c0, transportation: 0xc4c4c0, tower: 0xa9aeb3, yes: 0xd0ccc4 };
+// 立面著色：住宅與辦公開窗、廠房浪板、儲槽圈板；遠處淡出避免閃爍
+const facade = m => { m.onBeforeCompile = sh => {
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aW; varying vec3 vA; varying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvA = aW; vH = position.y;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vA; varying float vH;').replace('#include <color_fragment>', `#include <color_fragment>
+  { float k = vA.y; vec2 fw = fwidth(vec2(vA.x, vH)); 
+    if (k > 0.5 && k < 1.5) { vec2 c = vec2(vA.x / 3.4, vH / 3.3), f = fract(c), a = max(fw / vec2(3.4, 3.3), 0.001) + 0.03; float w = smoothstep(0.22, 0.22 + a.x, f.x) * (1.0 - smoothstep(0.78 - a.x, 0.78, f.x)) * smoothstep(0.3, 0.3 + a.y, f.y) * (1.0 - smoothstep(0.78 - a.y, 0.78, f.y));
+      w *= step(vH, vA.z - 0.6); float fd = clamp(1.4 - max(a.x, a.y) * 2.2, 0.0, 1.0); w = mix(0.24, w, fd); float r = fract(sin(dot(floor(c), vec2(12.9, 78.2))) * 43758.5);
+      diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.05, 0.08, 0.11), vec3(0.16, 0.2, 0.24), r), w * 0.72); }
+    else if (k > 1.5 && k < 2.5) { float a = clamp(1.2 - fw.x * 1.3, 0.0, 1.0); diffuseColor.rgb *= 1.0 - 0.14 * a * step(0.5, fract(vA.x / 1.6)); float b = step(vA.z * 0.72, vH) * step(vH, vA.z * 0.86); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.10, 0.14, 0.18), b * 0.55); }
+    else if (k > 2.5) { diffuseColor.rgb *= 1.0 - 0.12 * clamp(1.2 - fw.y, 0.0, 1.0) * step(0.93, fract(vH / 2.4)); }
+    if (k > 0.5) diffuseColor.rgb *= mix(0.78, 1.0, smoothstep(0.0, 7.0, vH)); }`);
+}; return m; };
+let bldgList = null; const bldgWait = [];
 fetch('buildings.json').then(r => r.json()).then(list => {
-  const pos = [], col = [], c = new THREE.Color();
+  const pos = [], col = [], nor = [], aw = [], c = new THREE.Color(), tanks = [];
+  const T1 = /^(house|detached|residential|apartments|dormitory|commercial|retail|office|school|university|yes)$/, T3 = /^(storage_tank|gasometer)$/;
   for (const b of list) {
     let pts = b.p.map(([x, y]) => new THREE.Vector2(x, y));
     if (THREE.ShapeUtils.isClockWise(pts)) pts = pts.reverse();
-    c.setHex(BCOL[b.t] || BCOL.yes);
-    const push = (x, y, z, k) => { pos.push(x, y, -z); col.push(c.r * k, c.g * k, c.b * k); };
-    const tri = THREE.ShapeUtils.triangulateShape(pts, []);
-    for (const [a, b2, d] of tri) for (const i of [a, b2, d]) push(pts[i].x, b.h, pts[i].y, 1);
+    c.setHex(BCOL[b.t] || BCOL.yes); const kind = T3.test(b.t) ? 3 : T1.test(b.t) ? 1 : 2, tk = kind === 3;
+    const jit = 0.9 + 0.2 * Math.abs(Math.sin(pts[0].x * 12.9 + pts[0].y * 78.2)); c.multiplyScalar(tk ? 1 : jit);
+    let cx = 0, cy = 0; for (const p of pts) { cx += p.x / pts.length; cy += p.y / pts.length; }
+    const push = (x, y, z, n, u, k) => { pos.push(x, y, -z); col.push(c.r, c.g, c.b); nor.push(n[0], n[1], -n[2]); aw.push(u, k, b.h); };
+    const R = tk ? Math.hypot(pts[0].x - cx, pts[0].y - cy) : 0;
+    if (tk) for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length], N = p => [(p.x - cx) / R * 0.2, 0.98, (p.y - cy) / R * 0.2]; push(p.x, b.h, p.y, N(p), 0, 0); push(q.x, b.h, q.y, N(q), 0, 0); push(cx, b.h + R * 0.16, cy, [0, 1, 0], 0, 0); }
+    else for (const t of THREE.ShapeUtils.triangulateShape(pts, [])) for (const i of t) push(pts[i].x, b.h, pts[i].y, [0, 1, 0], 0, 0);
+    let u = 0, A = 0;
     for (let i = 0; i < pts.length; i++) {
-      const p = pts[i], q = pts[(i + 1) % pts.length];
-      const nx = q.y - p.y, ny = -(q.x - p.x), L = Math.hypot(nx, ny) || 1, k = 0.72 + 0.2 * ((nx / L) * 0.6 + (ny / L) * 0.8);
-      push(p.x, 0, p.y, k); push(q.x, 0, q.y, k); push(q.x, b.h, q.y, k);
-      push(p.x, 0, p.y, k); push(q.x, b.h, q.y, k); push(p.x, b.h, p.y, k);
+      const p = pts[i], q = pts[(i + 1) % pts.length], L = Math.hypot(q.x - p.x, q.y - p.y) || 1, n = [(q.y - p.y) / L, 0, -(q.x - p.x) / L]; A += (p.x * q.y - q.x * p.y) / 2;
+      const n1 = tk ? [(p.x - cx) / R, 0, (p.y - cy) / R] : n, n2 = tk ? [(q.x - cx) / R, 0, (q.y - cy) / R] : n;
+      push(p.x, 0, p.y, n1, u, kind); push(q.x, 0, q.y, n2, u + L, kind); push(q.x, b.h, q.y, n2, u + L, kind);
+      push(p.x, 0, p.y, n1, u, kind); push(q.x, b.h, q.y, n2, u + L, kind); push(p.x, b.h, p.y, n1, u, kind); u += L;
     }
+    if (kind === 1 && b.h < 40 && A > 40 && A < 900 && THREE.ShapeUtils.triangulateShape(pts, []).some(t => { const [a, d, e] = t.map(i => pts[i]), s = (o, m, v) => (m.x - o.x) * (v.y - o.y) - (m.y - o.y) * (v.x - o.x), C = { x: cx, y: cy }; const k = [s(a, d, C), s(d, e, C), s(e, a, C)]; return k.every(v => v >= 0) || k.every(v => v <= 0); })) tanks.push([cx, b.h, cy]);
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-  m.userData.pick = 'BLDG'; bldgG.add(m); groups.bldg.push(m);
-  document.getElementById('bn').textContent = list.length.toLocaleString();
+  for (const [k, a] of [['position', pos], ['color', col], ['normal', nor], ['aW', aw]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, 3));
+  const m = new THREE.Mesh(g, facade(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }))); m.castShadow = m.receiveShadow = true;
+  // 屋頂樓梯間與不鏽鋼水塔（臺灣透天與公寓常見，示意）
+  const box = new THREE.InstancedMesh(new THREE.BoxGeometry(3.2, 2.6, 3.2).translate(0, 1.3, 0), new THREE.MeshLambertMaterial({ color: 0xcfc6b5 }), tanks.length), cyl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.8, 0.8, 1.8, 10).translate(0, 3.5, 0), new THREE.MeshLambertMaterial({ color: 0xdfe5ea }), tanks.length), M = new THREE.Matrix4();
+  tanks.forEach(([x, h, y], i) => { M.makeTranslation(x, h, -y); box.setMatrixAt(i, M); cyl.setMatrixAt(i, M); }); box.castShadow = true;
+  const on = lyrEl.querySelector('input[data-k=bldg]').checked;
+  for (const o of [m, box, cyl]) { o.userData.pick = 'BLDG'; o.visible = on; bldgG.add(o); groups.bldg.push(o); }
+  document.getElementById('bn').textContent = list.length.toLocaleString(); bldgList = list; bldgWait.forEach(f => f());
 }).catch(e => console.error('bldg', e));
 
 // ===== 停泊貨櫃輪 =====
+const FUNNELS = [], TROL = []; let TUG = [];
 {
+  FUNNELS.length = 0;
   const BERTHS = [{"n": "第七貨櫃中心", "x": 1989.2, "y": 2.8, "hx": 0.6118, "hy": -0.791, "qx": 0.791, "qy": 0.6118}, {"n": "第七貨櫃中心", "x": 2347.1, "y": -460.1, "hx": -0.6118, "hy": 0.791, "qx": 0.791, "qy": 0.6118}, {"n": "洲際二期", "x": 1786.2, "y": -711.9, "hx": 0.5985, "hy": -0.8011, "qx": -0.8011, "qy": -0.5985}, {"n": "洲際二期", "x": 2180.9, "y": -1240.2, "hx": -0.5985, "hy": 0.8011, "qx": -0.8011, "qy": -0.5985}];
   const L = 330, BM = 48, HD = 14;   // 船長、船寬、甲板高（水面以上）
   const hullShape = new THREE.Shape();   // 平面：x 為船寬、y 為 −前進方向（擠出後再旋轉）
@@ -779,10 +1118,10 @@ fetch('buildings.json').then(r => r.json()).then(list => {
   const cMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   const cGeo = new THREE.BoxGeometry(2.44, 2.59, 12.19);
   const PAL = [0x2e7d4f, 0x1f5fa8, 0xb03a2e, 0xd98e04, 0x6d6d6d, 0x5b3f8c, 0x0f7c8a, 0xc9c4b8, 0x8a5a2b, 0x2d3e50];
-  CRN = []; TUG = BERTHS.flatMap((b, i) => i < 2 ? [{ x: b.x - b.qx * (110 + i * 30) + b.hx * 90, y: b.y - b.qy * (110 + i * 30) + b.hy * 90 }, { x: b.x - b.qx * 130 - b.hx * 100, y: b.y - b.qy * 130 - b.hy * 100, p: i === 1 }] : []);
   const craneMat = new THREE.MeshLambertMaterial({ color: 0xc8342c }), craneW = new THREE.MeshLambertMaterial({ color: 0xe9e7e1 });
   const box = (w, h, l) => new THREE.BoxGeometry(w, h, l);
   BERTHS.forEach((b, si) => {
+    b.x -= b.qx * 12; b.y -= b.qy * 12;   // 船身移出岸線（OSM 岸壁在船中心線外側約 14 m）
     const g = new THREE.Group(); g.position.set(b.x, 0.5, -b.y); g.rotation.y = Math.atan2(b.hx, -b.hy);
     const tag = m => { m.userData.pick = 'CSHIP'; return m; };
     g.add(tag(new THREE.Mesh(hullGeo, [deckMat, new THREE.MeshLambertMaterial({ color: HULLC[si % 4] })])));
@@ -792,7 +1131,9 @@ fetch('buildings.json').then(r => r.json()).then(list => {
     const acc = tag(new THREE.Mesh(box(BM - 10, 30, 14), white)); acc.position.set(0, HD + 15, zB); g.add(acc);
     const brg = tag(new THREE.Mesh(box(BM + 2, 3.2, 8), white)); brg.position.set(0, HD + 31.6, zB + 2); g.add(brg);
     const win = tag(new THREE.Mesh(box(BM + 2.2, 1.2, 8.2), glass)); win.position.set(0, HD + 31.8, zB + 2); g.add(win);
-    const fun = tag(new THREE.Mesh(box(9, 18, 10), new THREE.MeshLambertMaterial({ color: ACC[si % 4] }))); fun.position.set(0, HD + 9, zF); g.add(fun);
+    const fun = tag(new THREE.Mesh(box(9, 24, 10), new THREE.MeshLambertMaterial({ color: ACC[si % 4] }))); fun.position.set(0, HD + 12, zF); g.add(fun);
+    const pip = tag(new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 5, 10), deckMat)); pip.position.set(0, 40.5, zF); g.add(pip);   // 煙囪頂 43 m，與空品模式一致
+    FUNNELS.push([b.x + b.hx * zF, b.y + b.hy * zF]);
     const fcs = tag(new THREE.Mesh(box(BM - 6, 4, 18), deckMat)); fcs.position.set(0, HD + 2, L / 2 - 14); g.add(fcs);
     // 甲板貨櫃（InstancedMesh）
     const slots = [], rows = Math.floor((BM - 3) / 2.55);
@@ -806,11 +1147,11 @@ fetch('buildings.json').then(r => r.json()).then(list => {
     }
     const im = new THREE.InstancedMesh(cGeo, cMat, slots.length), m4 = new THREE.Matrix4(), col = new THREE.Color();
     slots.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); im.setMatrixAt(i, m4); im.setColorAt(i, col.setHex(PAL[Math.floor(Math.random() * PAL.length)])); });
-    im.userData.pick = 'CSHIP'; g.add(im);
+    im.userData.pick = 'CSHIP'; im.castShadow = im.receiveShadow = true; g.add(im);
     shipG.add(g); groups.cship.push(g);
     // 岸肩橋式起重機（兩座）：沿岸側排列
     const hx = b.hx, hy = b.hy, qx = b.qx, qy = b.qy;
-    for (const along of [-70, 55]) {
+    for (const along of [-105, -35, 40]) {
       const cg = new THREE.Group();
       const ox = b.x + hx * along, oy = b.y + hy * along;
       cg.position.set(ox, 0.5, -oy); cg.rotation.y = Math.atan2(qx, -qy);   // 局部 +z 指向陸側
@@ -821,11 +1162,39 @@ fetch('buildings.json').then(r => r.json()).then(list => {
       const boom = ct(new THREE.Mesh(box(6, 3, 120), craneW)); boom.position.set(0, 50, BM / 2 + 6 - 26); cg.add(boom);
       const apex = ct(new THREE.Mesh(box(4, 18, 4), craneMat)); apex.position.set(0, 60, BM / 2 + 30); cg.add(apex);
       const cab = ct(new THREE.Mesh(box(3, 3, 4), glass)); cab.position.set(0, 46.5, BM / 2 - 18); cg.add(cab);
-      const tro = new THREE.Group(), tb = ct(new THREE.Mesh(box(6.5, 1.6, 5), craneMat)), spr = ct(new THREE.Mesh(box(12.4, .5, 2.4), new THREE.MeshLambertMaterial({ color: 0xf2c94c }))), con = ct(new THREE.Mesh(cGeo, new THREE.MeshLambertMaterial({ color: PAL[(si + (along > 0 ? 1 : 0)) % PAL.length] }))), ropes = [-1, 1].map(q => { const r = ct(new THREE.Mesh(box(.18, 1, .18), glass)); r.userData.q = q; return r; });
-      con.rotation.y = Math.PI / 2; tro.add(tb, spr, con, ...ropes); cg.add(tro); CRN.push({ tro, spr, con, ropes, z0: BM / 2 + 22, z1: -BM / 2 + 14, t: Math.random() * 60, ty: HD + 14 });
+      const tieG = (z1, y1, z2, y2) => { const L = Math.hypot(z2 - z1, y2 - y1), t = ct(new THREE.Mesh(box(0.7, 0.7, L), craneMat)); t.position.set(0, (y1 + y2) / 2, (z1 + z2) / 2); t.rotation.x = -Math.atan2(y2 - y1, z2 - z1); cg.add(t); };
+      const zL = BM / 2 + 6; tieG(zL + 24, 69, zL - 80, 51.5); tieG(zL + 24, 69, zL - 40, 51.5); tieG(zL + 24, 69, zL + 32, 51.5);   // 吊桿拉索
+      for (const dx of [-9, 9]) for (const [y1, y2] of [[4, 24], [24, 45]]) { const L = Math.hypot(30, y2 - y1), t = ct(new THREE.Mesh(box(0.9, 0.9, L), craneMat)); t.position.set(dx, (y1 + y2) / 2, zL + 15); t.rotation.x = -Math.atan2(y2 - y1, 30) * (y1 < 10 ? 1 : -1); cg.add(t); }
+      const hs = ct(new THREE.Mesh(box(8, 5, 12), craneW)); hs.position.set(0, 54, zL + 34); cg.add(hs);
+      // 小車、吊具與貨櫃（循環作業動畫）
+      const tr = new THREE.Group(), tb = ct(new THREE.Mesh(box(7, 2, 6), craneMat)), sp0 = new THREE.Group(), rp = ct(new THREE.Mesh(box(0.25, 1, 0.25), craneMat)), sb = ct(new THREE.Mesh(box(12.2, 0.8, 2.4), craneMat)), cb = ct(new THREE.Mesh(box(12.19, 2.59, 2.44), new THREE.MeshLambertMaterial({ color: PAL[(si * 3 + Math.abs(along)) % PAL.length] })));
+      tb.position.y = 47.6; cb.position.y = -1.7; sp0.add(sb, cb); tr.add(tb, rp, sp0); cg.add(tr); TROL.push({ tr, rp, sp0, cb, z0: zL + 14, z1: 0, ph: Math.random() });
+      cg.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
       shipG.add(cg); groups.cship.push(cg);
     }
   });
+  TUG = BERTHS.slice(0, 2).flatMap((b, i) => [{ x: b.x - b.qx * (110 + i * 30) + b.hx * 90, y: b.y - b.qy * (110 + i * 30) + b.hy * 90 }, { x: b.x - b.qx * 130 - b.hx * 100, y: b.y - b.qy * 130 - b.hy * 100, p: i === 1 }]);
+}
+
+// ===== 第七貨櫃中心堆場（示意）=====
+{
+  let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const P0 = [1989.2, 2.8], H = [0.6118, -0.791], Q = [0.791, 0.6118], ang = Math.atan2(H[0], -H[1]);
+  const at0 = (t, q) => [P0[0] + H[0] * t + Q[0] * q, P0[1] + H[1] * t + Q[1] * q];
+  const slots = [], pads = [], rt = [];
+  for (const [t0, t1] of [[-470, -300], [-270, -80], [75, 265], [295, 485], [515, 705], [735, 905]]) for (let r = 0; r < 6; r++) {
+    const q0 = 135 + r * 46; if (t0 > 700 && r > 4) continue; pads.push([t0, t1, q0]); if (r % 2 === 0) rt.push([t0 + (t1 - t0) * rnd(), q0]);
+    for (let t = t0 + 7; t < t1 - 6; t += 12.9) { const base = 1.5 + rnd() * 3.2; for (let k = 0; k < 7; k++) { const n = Math.max(0, Math.min(5, Math.round(base + (rnd() - 0.5) * 2))); for (let z = 0; z < n; z++) slots.push([t, q0 + (k - 3) * 2.6, z]); } }
+  }
+  const PAL = [0x2e7d4f, 0x1f5fa8, 0xb03a2e, 0xd98e04, 0x6d6d6d, 0x5b3f8c, 0x0f7c8a, 0xc9c4b8, 0x8a5a2b, 0x2d3e50];
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.44, 2.59, 12.19), new THREE.MeshLambertMaterial(), slots.length), o = new THREE.Object3D(), c = new THREE.Color(); o.rotation.y = ang;
+  slots.forEach(([t, q, z], i) => { const [e, n] = at0(t, q); o.position.set(e, 1.9 + z * 2.6, -n); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.setHex(PAL[Math.floor(rnd() * PAL.length)])); });
+  const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(22, 0.3, 1), new THREE.MeshLambertMaterial({ color: 0x8e8f8c }), pads.length); pads.forEach(([a, b, q], i) => { const [e, n] = at0((a + b) / 2, q); o.position.set(e, 0.5, -n); o.scale.set(1, 1, b - a); o.updateMatrix(); pm.setMatrixAt(i, o.matrix); });
+  const yel = new THREE.MeshLambertMaterial({ color: 0xe2a90c }), G = new THREE.Group(); G.add(im, pm);
+  for (const [t, q] of rt) { const g = new THREE.Group(), [e, n] = at0(t, q); g.position.set(e, 0.5, -n); g.rotation.y = ang; const b = (w, h, l, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), yel); m.position.set(x, y, z); g.add(m); };
+    for (const x of [-13, 13]) { for (const z of [-5, 5]) b(1, 21, 1, x, 10.5, z); b(1.4, 1.4, 13, x, 1, 0); } for (const z of [-5, 5]) b(27, 1.6, 1.2, 0, 21, z); b(4, 2, 9, 6, 19.4, 0); G.add(g); }
+  G.traverse(m => { if (m.isMesh) { m.userData.pick = 'YARD'; m.receiveShadow = true; m.castShadow = m !== pm; } });
+  shipG.add(G); groups.cship.push(G);
 }
 
 // ===== 外海漁船 =====
@@ -849,12 +1218,10 @@ const boats = [];
 { // 拖船與領港船
   const M = c => new THREE.MeshLambertMaterial({ color: c }), bx = (w, h, l, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), m); o.position.set(x, y, z); return o; };
   TUG.forEach((q, i) => { const g = new THREE.Group(), pl = q.p, h = M(pl ? 0xd9480f : 0x1c2f4a), w = M(0xf4f1e8), d = M(0x22343c), bow = new THREE.Mesh(new THREE.CylinderGeometry(pl ? 2.2 : 5, pl ? 1.8 : 4.4, 3, 18), h); bow.position.set(0, 1.5, pl ? 5.5 : 11);
-    [bx(pl ? 4.4 : 10, 3, pl ? 11 : 22, 0, 1.5, 0, h), bow, bx(pl ? 3.4 : 6.5, pl ? 2.4 : 3.4, pl ? 4.4 : 8, 0, 4.4, 1, w), bx(pl ? 3.5 : 5, 1.6, pl ? 3 : 4.4, 0, pl ? 6 : 7.4, 1.6, d), bx(pl ? 3.6 : 5.4, .4, pl ? 3.4 : 4.8, 0, pl ? 7 : 8.5, 1.6, w), ...(pl ? [bx(.3, 4, .3, 0, 9, 0, w)] : [bx(1.6, 5, 1.6, -1.6, 8.5, -3.4, M(0xd9902f)), bx(1.6, 5, 1.6, 1.6, 8.5, -3.4, M(0xd9902f)), bx(2.6, 1.6, 2.6, 0, 3.8, -7, d), bx(10.6, 1, 22.4, 0, 2.6, 0, d), bx(.4, 7, .4, 0, 12, 1, w)])].forEach(o => { o.userData.pick = 'TUG'; g.add(o); });
-    scene.add(g); groups.fish.push(g); boats.push({ g, c: TUG.par ? TUG.par(q) : new THREE.Vector3(q.x, 0, -q.y), r: pl ? 60 : 34, a: i * 1.7, w: (pl ? 3 : 1.2) / 40 * (i % 2 ? 1 : -1), s: 1 }); });
+    [bx(pl ? 4.4 : 10, 3, pl ? 11 : 22, 0, 1.5, 0, h), bow, bx(pl ? 3.4 : 6.5, pl ? 2.4 : 3.4, pl ? 4.4 : 8, 0, 4.4, 1, w), bx(pl ? 3.5 : 5, 1.6, pl ? 3 : 4.4, 0, pl ? 6 : 7.4, 1.6, d), bx(pl ? 3.6 : 5.4, .4, pl ? 3.4 : 4.8, 0, pl ? 7 : 8.5, 1.6, w), ...(pl ? [bx(.3, 4, .3, 0, 9, 0, w)] : [bx(1.6, 5, 1.6, -1.6, 8.5, -3.4, M(0xd9902f)), bx(1.6, 5, 1.6, 1.6, 8.5, -3.4, M(0xd9902f)), bx(2.6, 1.6, 2.6, 0, 3.8, -7, d), bx(10.6, 1, 22.4, 0, 2.6, 0, d), bx(.4, 7, .4, 0, 12, 1, w)])].forEach(o => { o.userData.pick = 'TUG'; o.castShadow = o.receiveShadow = true; g.add(o); });
+    scene.add(g); groups.fish.push(g); boats.push({ g, c: new THREE.Vector3(q.x, 0, -q.y), r: pl ? 60 : 34, a: i * 1.7, w: (pl ? 3 : 1.2) / 40 * (i % 2 ? 1 : -1), s: 1 }); });
 }
-function stepCranes(dt, k) { for (const c of CRN) { c.t += dt * Math.min(k, 20) * .5; const u = (c.t % 24) / 24, out = u < .5, w = (u % .5) / .5, trav = Math.min(1, Math.max(0, (w - .25) / .5)), z = out ? c.z0 + (c.z1 - c.z0) * trav : c.z1 + (c.z0 - c.z1) * trav, low = z > 0 && trav < .5 === out ? 4 : c.ty, a = w < .25 ? 1 - w / .25 : w > .75 ? (w - .75) / .25 : 0, y = 43 + ((Math.abs(z - c.z0) < Math.abs(z - c.z1) ? 5 : c.ty + 4) - 43) * a; c.tro.position.set(0, 0, z); c.tro.children[0].position.y = 48; c.spr.position.y = y; c.con.position.y = y - 1.6; c.con.visible = !out; for (const r of c.ropes) { r.scale.y = 47.4 - y; r.position.set(r.userData.q * 4, (47.4 + y) / 2, 0); } } }
 function stepBoats(dt) {
-  stepCranes(dt, paused ? 0 : +sp.value);
   const k = paused ? 0 : +sp.value, sc = +vs.value, y = baseY() + 0.9;
   for (const b of boats) {
     b.a += b.w * dt * k;
@@ -894,17 +1261,18 @@ const RCP = [
   { n: '鳳鳴國小', k: '學校', e: 6564, y: -2584, st: 0 },
 ];
 const db = (...L) => 10 * Math.log10(L.reduce((a, l) => a + (isFinite(l) ? 10 ** (l / 10) : 0), 0));
-const qs = (Q1, Q2) => 500 / 3600 * (Q1 + 12 * Q2) / 6;
+const qs = (Q1, Q2) => SIM.qstar(Q1, Q2);
+let nzAl = 0, nzMit = 0; const nAdj = () => 14.6 * Math.log10(TV / 45) - nzMit;   // 車速（FHWA 重車）與減噪措施修正
 let scn = 1, pk = 'pm';
 function evalStn(st) {
   const Q = scn ? +tc.value * KPCU : 0, b = st[pk];
   const vc = b.map(v => (v + Q) / st.cap), los = vc.map(losOf);
   const r = { Q, vc, los, bgv: b };
   if (st.nz) {
-    const tr = Q > 0 ? st.nz.tr + 10 * Math.log10(Q / QREF) : -Infinity, comb = db(st.nz.bg, tr);
+    const tr = Q > 0 ? st.nz.tr + 10 * Math.log10(Q / QREF) + nAdj() : -Infinity, comb = db(st.nz.bg, tr);
     r.nz = { bg: st.nz.bg, tr, comb, inc: comb <= st.nz.std ? comb - st.nz.bg : comb - st.nz.std, over: comb > st.nz.std + 0.05, std: st.nz.std };
     const v = st.vb, q0 = qs(v.Q1, v.Q2), qop = qs(v.Q1, v.Q2 + QREF / 2), qn = qs(v.Q1, v.Q2 + Q / 2);
-    const inc = Q > 0 ? v.inc * Math.log(qn / q0) / Math.log(qop / q0) : 0;
+    const inc = Q > 0 ? v.inc * (SIM.vibLL(qn) - SIM.vibLL(q0)) / (SIM.vibLL(qop) - SIM.vibLL(q0)) + 12 * Math.log10(TV / 45) : 0;
     r.vb = { cur: v.cur, inc, lv: v.cur + inc };
   }
   return r;
@@ -934,26 +1302,27 @@ function spark(h, std) {
 const scnTxt = () => scn ? `營運期，衍生貨運 ${fN(+tc.value * KPCU)} PCU/hr（${tc.value} 台模擬車）` : '現況背景（無衍生交通）';
 function stnCard(i) {
   const st = STN[i], r = evalStn(st), out = [el('h3', st.n), el('p', `監測站｜${scnTxt()}｜${pk === 'am' ? '上午' : '下午'}尖峰`)];
-  out.push(el('h4', '交通'), table(['方向', '容量', '流量', 'V/C', '服務水準'], [0, 1].map(d => [d ? '西向' : '東向', fN(st.cap), fN(r.bgv[d] + r.Q), r.vc[d].toFixed(2), losChip(r.los[d])])));
+  out.push(el('h4', '交通'), table(['方向', '容量', '流量', 'V/C', '水準', '速率'], [0, 1].map(d => [d ? '西向' : '東向', fN(st.cap), fN(r.bgv[d] + r.Q), r.vc[d].toFixed(2), losChip(r.los[d]), `${Math.round(TV * SIM.bpr(r.vc[d]))} km/h`])));
   if (r.nz) {
     out.push(el('h4', '噪音 L日 dB(A)'), table(['項目', '數值'], [['背景（111 年 4 月）', f1(r.nz.bg)], ['衍生交通噪音', isFinite(r.nz.tr) ? f1(r.nz.tr) : '—'],
       ['合成音量', (() => { const s = el('span', f1(r.nz.comb)); if (r.nz.over) s.className = 'bad'; return s; })()], ['噪音增量（依報告定義）', f1(r.nz.inc)], ['標準（第三、四類緊鄰 8 m 以上道路）', r.nz.std]]));
     out.push(el('h4', '振動 Lv10 dB'), table(['項目', '數值'], [['現況（推估）', f1(r.vb.cur)], ['增量', f1(r.vb.inc)], ['營運期', f1(r.vb.lv)], ['參考值（報告引用）', '55']]));
     out.push(el('h4', '噪音歷季監測 L日（106Q1–111Q1）'), spark(st.h, st.nz.std));
   } else out.push(el('p', '此站只有交通監測，報告評估為主要聯外瓶頸。', 'note'));
-  out.push(el('p', '資料：第二次環差表 6.4-1、6.4-6、6.2-5、6.2-16、6.2-17；車輛數以外的情境為示意推估，振動依報告值對數內插。', 'note'));
+  out.push(el('p', '資料：第二次環差表 6.4-1、6.4-6、6.2-5、6.2-16、6.2-17；車輛數以外的情境為推估。振動以日本建設省式的增量計算，並以報告增量校正。', 'note'));
   return out;
 }
 function rcpCard(i) {
   const rc = RCP[i], st = STN[rc.st], r = evalStn(st), d = Math.hypot(rc.e - st.e, rc.y - st.y);
   const out = [el('h3', rc.n), el('p', `敏感受體（${rc.k}）｜${scnTxt()}`)];
   out.push(el('p', `最近監測站：${st.n}，距離約 ${fN(Math.round(d / 10) * 10)} m`, 'note'));
+  if (rcpNz[i] != null) out.push(table(['此受體（路線模式）', '數值'], [['衍生交通噪音 dB(A)', scn ? f1(rcpNz[i]) : '—']]));
   if (r.nz) out.push(table(['最近測站', '數值'], [['噪音合成 dB(A)', (() => { const s = el('span', f1(r.nz.comb)); if (r.nz.over) s.className = 'bad'; return s; })()], ['服務水準 東／西', `${r.los[0]}／${r.los[1]}`], ['振動 Lv10 dB', f1(r.vb.lv)]]));
   if (rc.air) {
     out.push(el('h4', '空氣品質（報告營運期模擬，固定值）'));
     out.push(table(['項目', '增量', '背景', '合成', '標準'], rc.air.map(([n, u, a, b, c, s]) => [n, String(a), String(b), (() => { const x = el('span', String(c)); if (c > s) x.className = 'bad'; return x; })(), String(s)])));
     out.push(el('p', `單位：NO₂、SO₂ 為 ppb；PM 為 µg/m³。PM10、PM2.5 合成值超標主要因背景偏高（增量 < 1 µg/m³）。隨車流與風向連動的估算見下方。`, 'note'));
-  } else out.push(el('p', '報告未針對此點模擬；以最近測站代表。第二階段可加入受體點的噪音與空品推估。', 'note'));
+  } else out.push(el('p', '報告未針對此點模擬；噪音與空品增量由本頁模式推估。', 'note'));
   out.push(...rcpAirRows(i));
   out.push(el('p', '資料：第二次環差表 6.1-16、6.2-17；位置依 OSM。', 'note'));
   return out;
@@ -970,7 +1339,7 @@ function mark(kind, i, o, name) {
   const stem = new THREE.Mesh(kind === 'stn' ? stemS : stemR, pinMat(0x333333));
   const ring = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
   const card = kind === 'stn' ? () => stnCard(i) : () => rcpCard(i);
-  for (const m of [head, stem, ring]) { m.userData.pick = 'IMP_' + name; m.userData.card = card; g.add(m); }
+  ring.renderOrder = 6; for (const m of [head, stem, ring]) { m.userData.pick = 'IMP_' + name; m.userData.card = card; g.add(m); }
   const d = el('div', null, 'pin'), b = el('b', name), sm = el('small', ''); d.append(b, sm);
   d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.title = '點選看細節';
   d.addEventListener('click', () => { activeCard = card; info.replaceChildren(...card()); });
@@ -982,25 +1351,51 @@ STN.forEach((s, i) => mark('stn', i, s, s.s));
 RCP.forEach((r, i) => mark('rcpt', i, r, r.n));
 // ---- 路段服務水準（雙向色帶）與噪音帶 ----
 let corMesh = null, corMeta = [], SEG = [], NR = 1;
-const nzC = document.createElement('canvas'), MPX = 5;
-nzC.width = Math.ceil((XF.mapE1 - XF.mapE0) / MPX); nzC.height = Math.ceil((XF.mapN0 - XF.mapN1) / MPX);
+// ---- 衍生交通噪音：路段切 30 m 點源做能量積分，含有限長度、地面吸音、建物遮蔽 ----
+const NG = 25, NW = Math.ceil((XF.mapE1 - XF.mapE0) / NG), NH = Math.ceil((XF.mapN0 - XF.mapN1) / NG), NRAD = 700;
+const NLV = [[55, [198, 211, 240]], [60, [132, 158, 222]], [65, [64, 89, 173]], [70, [38, 28, 92]]];
+const nzC = document.createElement('canvas'); nzC.width = NW; nzC.height = NH;
 const nzTex = new THREE.CanvasTexture(nzC); nzTex.colorSpace = THREE.SRGBColorSpace; nzTex.anisotropy = 4;
-const nzMesh = new THREE.Mesh(new THREE.PlaneGeometry(XF.mapE1 - XF.mapE0, XF.mapN0 - XF.mapN1).rotateX(-Math.PI / 2),
-  new THREE.MeshBasicMaterial({ map: nzTex, transparent: true, opacity: 0.62, depthWrite: false }));
-nzMesh.position.set((XF.mapE0 + XF.mapE1) / 2, 0.9, -(XF.mapN0 + XF.mapN1) / 2); nzMesh.renderOrder = 2;
-impG.add(nzMesh); groups.nz.push(nzMesh);
-function drawNoise() {
-  const x = nzC.getContext('2d'); x.clearRect(0, 0, nzC.width, nzC.height);
-  const Q = scn ? +tc.value * KPCU : 0; if (!Q || !SEG.length) { nzTex.needsUpdate = true; return; }
-  x.lineCap = 'round'; x.lineJoin = 'round';
-  for (const [T, col] of [[55, '#f6e27a'], [60, '#f0a04b'], [65, '#d9472b']]) {
-    x.strokeStyle = col;
-    for (const [x1, y1, x2, y2, c] of SEG) {
-      const L = L15 + 10 * Math.log10(c / NR * Q / QREF), d = 15 * 10 ** ((L - T) / 10);
-      if (d < 9) continue;
-      x.lineWidth = 2 * Math.min(d, 700) / MPX; x.beginPath();
-      x.moveTo((x1 - XF.mapE0) / MPX, (XF.mapN0 - y1) / MPX); x.lineTo((x2 - XF.mapE0) / MPX, (XF.mapN0 - y2) / MPX); x.stroke();
+const nzMesh = new THREE.Mesh(new THREE.PlaneGeometry(NW * NG, NH * NG).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: nzTex, transparent: true, opacity: 0.7, depthWrite: false, toneMapped: false }));
+nzMesh.position.set(XF.mapE0 + NW * NG / 2, 0.9, -(XF.mapN0 - NH * NG / 2)); nzMesh.renderOrder = 2; impG.add(nzMesh); groups.nz.push(nzMesh);
+document.getElementById('n_leg').replaceChildren(...NLV.map(([v, c]) => { const s = el('span'), i = el('i'); i.style.background = `rgb(${c})`; s.append(i, document.createTextNode('≥' + v)); return s; }), document.createTextNode(' dB(A) 衍生交通噪音'));
+let nzE = {}, nzRE = {}, rcpNz = [], nzJob = 0, occ = null; const OG = 10, OW = Math.ceil((XF.mapE1 - XF.mapE0) / OG), OH = Math.ceil((XF.mapN0 - XF.mapN1) / OG);
+function occBuild() {   // 建物遮蔽用的 10 m 佔據網格
+  const c = document.createElement('canvas'); c.width = OW; c.height = OH; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000';
+  for (const b of bldgList) { x.beginPath(); b.p.forEach(([e, n], i) => x[i ? 'lineTo' : 'moveTo']((e - XF.mapE0) / OG, (XF.mapN0 - n) / OG)); x.fill(); }
+  const d = x.getImageData(0, 0, OW, OH).data; occ = new Uint8Array(OW * OH); for (let i = 0; i < occ.length; i++) occ[i] = d[i * 4 + 3] > 127 ? 1 : 0;
+}
+function rowsBetween(x1, y1, x2, y2) {   // 視線穿過幾排建物（不含受體所在建物）
+  const L = Math.hypot(x2 - x1, y2 - y1), k = Math.ceil(L / 15); let r = 0, on = 1;
+  for (let i = 0; i <= k; i++) { const u = Math.floor((x1 + (x2 - x1) * i / k - XF.mapE0) / OG), v = Math.floor((XF.mapN0 - y1 - (y2 - y1) * i / k) / OG), o = u >= 0 && v >= 0 && u < OW && v < OH ? occ[v * OW + u] : 0; if (o && !on) r++; on = o; }
+  return on && r ? r - 1 : r;
+}
+function nzBuild() {
+  if (!bldgList) { bldgWait.push(nzBuild); return; } if (!SEG.length) return; if (!occ) occBuild();
+  const al = nzAl, job = ++nzJob; if (nzE[al]) { update(); return; }
+  const P = SIM.mergePts(SIM.noisePts(SEG, NR)), E = new Float32Array(NW * NH), R = Math.ceil(NRAD / NG); let i = 0;
+  nzRE[al] = RCP.map(r => P.reduce((a, p) => a + (Math.hypot(p[0] - r.e, p[1] - r.y) < 2500 ? SIM.unitE(p, r.e, r.y, al, rowsBetween(p[0], p[1], r.e, r.y)) : 0), 0));
+  (function step() {
+    if (job !== nzJob) return; const t0 = performance.now();
+    while (i < P.length && performance.now() - t0 < jobMs()) {
+      const p = P[i++], ci = Math.floor((p[0] - XF.mapE0) / NG), cj = Math.floor((XF.mapN0 - p[1]) / NG);
+      for (let v = Math.max(0, cj - R); v <= Math.min(NH - 1, cj + R); v++) for (let u = Math.max(0, ci - R); u <= Math.min(NW - 1, ci + R); u++) {
+        const x = XF.mapE0 + (u + 0.5) * NG, y = XF.mapN0 - (v + 0.5) * NG, d2 = (x - p[0]) ** 2 + (y - p[1]) ** 2; if (d2 > NRAD * NRAD) continue;
+        E[v * NW + u] += SIM.unitE(p, x, y, al, d2 > 900 ? rowsBetween(p[0], p[1], x, y) : 0);
+      }
     }
+    if (i < P.length) setTimeout(step, 0); else { nzE[al] = E; update(); }
+  })();
+}
+const nzLv = (e, Q) => L15 + 10 * Math.log10(Q / QREF * e) + nAdj();
+function drawNoise() {
+  const x = nzC.getContext('2d'), Q = scn ? +tc.value * KPCU : 0, E = nzE[nzAl]; x.clearRect(0, 0, NW, NH);
+  rcpNz = Q && nzRE[nzAl] ? nzRE[nzAl].map(e => nzLv(e, Q)) : RCP.map(() => null);
+  $('n_rc').replaceChildren(...RCP.map((r, i) => { const tr = el('tr'); tr.append(el('td', r.n), el('td', rcpNz[i] == null ? (Q ? '計算中' : '—') : f1(rcpNz[i]), 'n')); return tr; }));
+  if (Q && E) {
+    const img = x.createImageData(NW, NH), T = NLV.map(([v]) => 10 ** ((v - L15 - nAdj()) / 10) * QREF / Q);
+    for (let i = 0; i < E.length; i++) { const e = E[i]; if (e < T[0]) continue; let b = 0; while (b < 3 && e >= T[b + 1]) b++; const c = NLV[b][1]; img.data[i * 4] = c[0]; img.data[i * 4 + 1] = c[1]; img.data[i * 4 + 2] = c[2]; img.data[i * 4 + 3] = 235; }
+    x.putImageData(img, 0, 0);
   }
   nzTex.needsUpdate = true;
 }
@@ -1021,14 +1416,14 @@ function buildCorridors(cor) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.length), 3)); g.setIndex(idx);
-  corMesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  corMesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, toneMapped: false }));
   corMesh.userData.pick = 'IMP_LOS'; impG.add(corMesh); groups.los.push(corMesh);
   corMesh.visible = lyrEl.querySelector('input[data-k=los]').checked;
 }
 function colorCorridors(res) {
   if (!corMesh) return;
   const a = corMesh.geometry.attributes.color, c = new THREE.Color();
-  corMeta.forEach((m, k) => { c.set(LOSC[res[m.st].los[m.d]]).convertSRGBToLinear(); for (let j = 0; j < 4; j++) a.setXYZ(k * 4 + j, c.r, c.g, c.b); });
+  corMeta.forEach((m, k) => { c.set(LOSC[res[m.st].los[m.d]]); for (let j = 0; j < 4; j++) a.setXYZ(k * 4 + j, c.r, c.g, c.b); });
   a.needsUpdate = true;
 }
 // ---- 更新 ----
@@ -1051,6 +1446,7 @@ function update() {
     tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
     tr.append(n, l, z); return tr;
   }));
+  SPD = res.map(r => r.vc.map(SIM.bpr));
   colorCorridors(res); drawNoise();
   for (const m of marks) {
     const r = res[m.kind === 'stn' ? m.i : RCP[m.i].st];
@@ -1065,8 +1461,8 @@ function update() {
 // ===== 環境影響（第二階段）：空品擴散（高斯煙流示意）、風向粒子、溫排水羽流、書件版本 =====
 const EF = { nox: 12.9835, pm10: 0.6372 };                  // 三期營業柴油大貨車 g/km（表 6.1-13）
 const BERTH_TY = { nox: 623.08, pm10: 15.31 };              // 船舶停泊發電機 公噸/年（表 6.1-11）
-const NO2R = 0.75, PPB = 1.88;                               // NO₂/NOx 比（EPA ARM 預設）、NO₂ µg/m³ → ppb
-const AIR = { pol: 'nox', dir: 0, u: 3, stab: 'D' };
+const PPB = 1.88;                                            // NO₂ µg/m³ → ppb（25 ℃）
+const AIR = { pol: 'nox', dir: 0, u: 3, stab: 'D', zi: 1000, shore: 0, ev: 0 };
 const toEN = (x, y) => [CT * x - ST * y + XF.tx, ST * x + CT * y + XF.ty];   // 模型座標 → 地圖 ENU
 // 19 席船席：沿第七貨櫃中心（10 席）與洲際二期（9 席）碼頭線平均分布
 const BERTHPTS = [];
@@ -1077,52 +1473,34 @@ const BERTHPTS = [];
   }
 }
 function sources() {
-  const S = [], tot = BERTH_TY[AIR.pol] * 1e6 / (365 * 24 * 3600);
-  for (const [e, n] of BERTHPTS) S.push({ e, n, h: 40, q: tot / BERTHPTS.length });
-  const Q = scn ? +tc.value * KPCU : 0;
-  if (Q > 0) for (const [x1, y1, x2, y2, c] of SEG) {
-    const L = Math.hypot(x2 - x1, y2 - y1), veh = c / NR * Q / 2, k = Math.max(1, Math.ceil(L / 200));
-    const q = veh * L / 1000 * EF[AIR.pol] / 3600 / k;
-    for (let j = 0; j < k; j++) { const t = (j + 0.5) / k; S.push({ e: x1 + (x2 - x1) * t, n: y1 + (y2 - y1) * t, h: 3, q }); }
+  const tot = BERTH_TY[AIR.pol] * 1e6 / (365 * 24 * 3600) * (1 - AIR.shore), S = tot > 0 ? BERTHPTS.map(([e, n]) => ({ e, n, q: tot / BERTHPTS.length })) : [];
+  const Q = scn ? +tc.value * KPCU : 0, L = [];
+  if (Q > 0 && AIR.ev < 1) for (const [x1, y1, x2, y2, c] of SEG) {
+    const l = Math.hypot(x2 - x1, y2 - y1), k = Math.max(1, Math.ceil(l / 50)), q = c / NR * Q / 2 * l / 1000 * EF[AIR.pol] / 3600 / k * (1 - AIR.ev);
+    for (let j = 0; j < k; j++) { const t = (j + 0.5) / k; L.push({ e: x1 + (x2 - x1) * t, n: y1 + (y2 - y1) * t, q }); }
   }
-  return S;
-}
-function sig(x) {          // Briggs 都市擴散參數
-  const r = Math.sqrt(1 + 0.0004 * x);
-  switch (AIR.stab) {
-    case 'AB': return [0.32 * x / r, 0.24 * x * Math.sqrt(1 + 0.001 * x)];
-    case 'C': return [0.22 * x / r, 0.20 * x];
-    case 'D': return [0.16 * x / r, 0.14 * x / Math.sqrt(1 + 0.0003 * x)];
-    default: return [0.11 * x / r, 0.08 * x / Math.sqrt(1 + 0.0015 * x)];
-  }
+  return S.concat(SIM.gatherRoad(L));
 }
 let SRC = [];
 const windTo = () => { const a = AIR.dir * Math.PI / 180; return [-Math.sin(a), -Math.cos(a)]; };
-function conc(e, n) {     // 地面濃度 µg/m³
-  const [wx, wy] = windTo(); let c = 0;
-  for (const s of SRC) {
-    const dx = e - s.e, dy = n - s.n, x = dx * wx + dy * wy; if (x < 1) continue;
-    const y = -dx * wy + dy * wx, [sy, sz] = sig(Math.max(x, 25)); if (Math.abs(y) > 4 * sy) continue;
-    c += s.q / (Math.PI * AIR.u * sy * sz) * Math.exp(-y * y / (2 * sy * sy) - s.h * s.h / (2 * sz * sz));
-  }
-  return c * 1e6;
-}
-const airVal = c => AIR.pol === 'nox' ? c * NO2R / PPB : c;          // NO₂ ppb 或 PM10 µg/m³
+const airVal = c => AIR.pol === 'nox' ? c * SIM.arm2(c) / PPB : c;          // NO₂ ppb 或 PM10 µg/m³
 const airUnit = () => AIR.pol === 'nox' ? 'ppb' : 'µg/m³', airName = () => AIR.pol === 'nox' ? 'NO₂' : 'PM10';
 const LV = { nox: [1, 5, 10, 20, 40, 80], pm10: [0.1, 0.5, 1, 2, 5, 10] };
 const RAMP = [[255, 245, 200], [254, 217, 118], [253, 141, 60], [227, 26, 28], [177, 0, 38], [84, 0, 60]];
-const AG = 150, AW = Math.ceil((XF.mapE1 - XF.mapE0) / AG), AH = Math.ceil((XF.mapN0 - XF.mapN1) / AG);
+const AG = 75, AW = Math.ceil((XF.mapE1 - XF.mapE0) / AG), AH = Math.ceil((XF.mapN0 - XF.mapN1) / AG);
 const airC = document.createElement('canvas'); airC.width = AW; airC.height = AH;
 const airTex = new THREE.CanvasTexture(airC); airTex.colorSpace = THREE.SRGBColorSpace; airTex.magFilter = THREE.LinearFilter;
 const airMesh = new THREE.Mesh(new THREE.PlaneGeometry(AW * AG, AH * AG).rotateX(-Math.PI / 2),
-  new THREE.MeshBasicMaterial({ map: airTex, transparent: true, opacity: 0.72, depthWrite: false }));
+  new THREE.MeshBasicMaterial({ map: airTex, transparent: true, opacity: 0.72, depthWrite: false, toneMapped: false }));
 airMesh.position.set(XF.mapE0 + AW * AG / 2, 1.1, -(XF.mapN0 - AH * AG / 2)); airMesh.renderOrder = 3;
 impG.add(airMesh); groups.air.push(airMesh);
 let airMax = { v: 0, e: 0, n: 0 }, rcpAir = [];
+let airJob = 0;
 function airCompute() {
-  SRC = sources();
+  const job = ++airJob;
+  SRC = sources(); const conc = SIM.plume(SRC, { dir: AIR.dir, u: AIR.u, st: AIR.stab, zi: AIR.zi });
   const img = airC.getContext('2d').createImageData(AW, AH), lv = LV[AIR.pol]; airMax = { v: 0, e: 0, n: 0 };
-  for (let j = 0; j < AH; j++) for (let i = 0; i < AW; i++) {
+  let j = 0; (function rows() { if (job !== airJob) return; const t0 = performance.now(); for (; j < AH && performance.now() - t0 < jobMs(); j++) for (let i = 0; i < AW; i++) {
     const e = XF.mapE0 + (i + 0.5) * AG, n = XF.mapN0 - (j + 0.5) * AG, v = airVal(conc(e, n)), k = (j * AW + i) * 4;
     if (v > airMax.v) airMax = { v, e, n };
     if (v < lv[0]) { img.data[k + 3] = 0; continue; }
@@ -1132,18 +1510,38 @@ function airCompute() {
     for (let m = 0; m < 3; m++) img.data[k + m] = c0[m] + (c1[m] - c0[m]) * f;
     img.data[k + 3] = b === 0 ? 25 + 125 * f : Math.min(235, 150 + b * 20);
   }
+  if (j < AH) { setTimeout(rows, 0); return; }
   airC.getContext('2d').putImageData(img, 0, 0); airTex.needsUpdate = true;
+  $('a_max').textContent = `${airName()} ${airMax.v < 10 ? airMax.v.toFixed(2) : f1(airMax.v)} ${airUnit()}`;
+  maxMark.position.set(airMax.e, 0, -airMax.n); maxMark.visible = airMax.v > LV[AIR.pol][0] && airMesh.visible; })();
   rcpAir = RCP.map(r => airVal(conc(r.e, r.y)));
   const dirTxt = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(AIR.dir / 45) % 8];
   $('a_dir').textContent = `${AIR.dir}°（${dirTxt}風）`;
   $('a_max').textContent = `${airName()} ${airMax.v < 10 ? airMax.v.toFixed(2) : f1(airMax.v)} ${airUnit()}`;
-  $('a_rc').replaceChildren(...RCP.map((r, i) => { const tr = el('tr'); tr.append(el('td', r.n), el('td', (rcpAir[i] < 10 ? rcpAir[i].toFixed(2) : f1(rcpAir[i])) + ' ' + airUnit(), 'n')); return tr; }));
+  const nox = AIR.pol === 'nox', vf = v => v < 10 ? v.toFixed(2) : f1(v);
+  $('a_h1').textContent = nox ? '小時增量' : '日平均增量'; $('a_h2').textContent = nox ? '加背景（標準 100 ppb）' : '加背景（標準 100）';
+  $('a_rc').replaceChildren(...RCP.map((r, i) => { const tr = el('tr'), v = nox ? rcpAir[i] : rcpAir[i] * 0.4, bg = r.air && r.air[nox ? 0 : 1][3], s = bg == null ? null : bg + v;
+    tr.append(el('td', r.n), el('td', `${vf(v)} ${airUnit()}`, 'n'), el('td', s == null ? '無背景資料' : f1(s), s > 100 ? 'n bad' : 'n')); return tr; }));
+  const RI = SIM.rise(AIR.u, AIR.stab); $('a_he').textContent = `${Math.round(RI.hs + RI.dh)} m`; puffSet(RI); worstSoon();
+
   $('a_leg').replaceChildren(...LV[AIR.pol].map((v, i) => { const s = el('span'), c = el('i'); c.style.background = `rgb(${RAMP[i].join(',')})`; s.append(c, document.createTextNode('≥' + v)); return s; }), document.createTextNode(' ' + airUnit()));
   maxMark.position.set(airMax.e, 0, -airMax.n); maxMark.visible = airMax.v > LV[AIR.pol][0] && airMesh.visible;
   if (activeCard) info.replaceChildren(...activeCard());
 }
 let airTimer = 0;
 function airUpdate() { clearTimeout(airTimer); airTimer = setTimeout(airCompute, 60); }
+let wcTimer = 0, wcKey = '';
+function worstSoon() {
+  const key = [AIR.pol, AIR.zi, AIR.shore, AIR.ev, scn, tc.value, SEG.length].join(); if (key === wcKey) return; clearTimeout(wcTimer);
+  wcTimer = setTimeout(() => {
+    wcKey = key; const nox = AIR.pol === 'nox', W = SIM.worst(SRC, RCP.map(r => [r.e, r.y]), AIR.zi, airVal); window.__worst = W;
+    $('a_wc').replaceChildren(...RCP.map((r, i) => { const w = W[i], v = nox ? w.v : w.v * 0.4, tr = el('tr'), td = el('td', r.n); td.append(el('small', `${w.dir}°、${w.u} m/s、${w.st}`, 'sm')); tr.append(td, el('td', `${v.toFixed(v < 10 ? 2 : 1)} ${airUnit()}`, 'n'), el('td', r.air ? String(r.air[nox ? 0 : 1][2]) : '—', 'n'));
+      tr.style.cursor = 'pointer'; tr.tabIndex = 0; tr.title = '套用此氣象';
+      const ap = () => { AIR.dir = w.dir; AIR.u = w.u; AIR.stab = w.st; $('a_wd').value = w.dir; $('a_wu').value = w.u; $('a_wuv').textContent = w.u + ' m/s'; $('a_st').value = w.st; airUpdate(); };
+      tr.addEventListener('click', ap); tr.addEventListener('keydown', e => { if (e.key === 'Enter') ap(); }); return tr; }));
+  }, 350);
+}
+
 // 最大值標記
 const maxMark = new THREE.Group();
 { const m = new THREE.Mesh(new THREE.ConeGeometry(40, 110, 4).rotateX(Math.PI).translate(0, 60, 0), new THREE.MeshLambertMaterial({ color: 0xb10026 }));
@@ -1159,56 +1557,84 @@ const dotC = document.createElement('canvas'); dotC.width = dotC.height = 64;
 const dotTex = new THREE.CanvasTexture(dotC);
 const parts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffffff, map: dotTex, size: 6, sizeAttenuation: false, transparent: true, opacity: 0.9, alphaTest: 0.05, depthWrite: false }));
 parts.renderOrder = 5; impG.add(parts); groups.wind.push(parts);
+// 船舶煙流：沿煙流中心線移動的煙團，抬升與寬度用同一組模式參數
+const PN = 90, puG = new THREE.BufferGeometry(); let puT = 0;
+{ const p = [], r = []; for (const [e, n] of FUNNELS) for (let i = 0; i < PN; i++) { p.push(e, 43, -n); const g = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.1; r.push(g(), g(), i / PN + Math.random() / PN); }
+  puG.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); puG.setAttribute('aR', new THREE.Float32BufferAttribute(r, 3)); }
+const puM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uW: { value: new THREE.Vector2(0, -1) }, uP: { value: new THREE.Vector4() }, uSt: { value: 2 }, uPx: { value: 800 }, uA: { value: 1 } },
+  vertexShader: `attribute vec3 aR; uniform float uT, uSt, uPx; uniform vec2 uW; uniform vec4 uP; varying float vO;
+  void main() { float LEN = 1800.0, t = fract(aR.z + uT / LEN), x = max(1.0, t * LEN), r = sqrt(1.0 + 0.0004 * x), sy, sz;
+    if (uSt < 0.5) { sy = 0.32 * x / r; sz = 0.24 * x * sqrt(1.0 + 0.001 * x); } else if (uSt < 1.5) { sy = 0.22 * x / r; sz = 0.20 * x; } else if (uSt < 2.5) { sy = 0.16 * x / r; sz = 0.14 * x / sqrt(1.0 + 0.0003 * x); } else { sy = 0.11 * x / r; sz = 0.08 * x / sqrt(1.0 + 0.0015 * x); }
+    float dh = min(uP.x, uP.y * pow(x, 0.6667)); vec3 p = position; p.xz += vec2(uW.x, -uW.y) * x + vec2(uW.y, uW.x) * sy * aR.x * 0.7; p.y = abs(p.y + dh + sz * aR.y * 0.7);
+    vec4 mv = modelViewMatrix * vec4(p, 1.0); float D = 5.0 + 1.1 * sz; gl_PointSize = clamp(D * uPx / -mv.z, 1.0, 160.0); vO = min(1.0, 14.0 / D) * (1.0 - t) * smoothstep(0.0, 0.01, t); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: 'uniform float uA; varying float vO; void main() { float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; gl_FragColor = vec4(vec3(0.36, 0.35, 0.36), vO * uA * 0.8 * (1.0 - d * d)); }' });
+const puffs = new THREE.Points(puG, puM); puffs.frustumCulled = false; puffs.raycast = () => {}; puffs.renderOrder = 7; impG.add(puffs); groups.air.push(puffs);
+function puffSet(R) { const [wx, wy] = windTo(); puM.uniforms.uW.value.set(wx, wy); puM.uniforms.uP.value.set(R.dh, 1.6 * Math.cbrt(R.F) / R.us, R.us, 0); puM.uniforms.uSt.value = { AB: 0, C: 1, D: 2, EF: 3 }[AIR.stab]; puM.uniforms.uA.value = 1 - AIR.shore; }
+function puffTick(dt) { if (!puffs.visible) return; puT += dt * puM.uniforms.uP.value.z; puM.uniforms.uT.value = puT; puM.uniforms.uPx.value = renderer.domElement.height / (2 * Math.tan(camera.fov * Math.PI / 360)); }
+
 // 溫排水羽流
 const TH = {
   orig: { n: '原環評方案三（B 點，南海堤與西海堤交界處）', at: [3229, -60], t500: 2.8, src: '原評估書：方案一 3.3、方案二 2.4、方案三 2.8 ℃（距排放口 500 m 表層溫升）' },
   diff: { n: '環差（依大林電廠更新改建環說書，南海堤水深約 −11.5 m）', at: [3320, 700], t500: 2.23, src: '第二次環差表 3.3-1：500 m 處綜合溫升約 2.13～2.32 ℃（取中值 2.23）' },
 };
 let thv = 'diff', tide = 0;
-const T0 = 7, KX = 2, CS = 260;                                 // 排放口溫升假設 7 ℃、沿岸拉長 2 倍、潮流位移 ±260 m
-const thL = () => -(500 - CS) / KX / Math.log(TH[thv].t500 / T0);
-const TW = 160, TS = 4000;
-const thC = document.createElement('canvas'); thC.width = thC.height = TW;
+// 二維深度平均平流擴散；水陸遮罩取自 OSM 底圖，潮流以位流繞過堤岸
+const TW = 100, TDX = 60, TS = TW * TDX, TH0 = { U: 0.25, K: 5, h: 3, Ks: 40 }, RCP_W = 1025 * 3990;   // h：羽流厚度假設；Ks：表面散熱 W/m²K
+const THP = { U: 0.25, K: 5 }, TR = 3, TPX = TW * TR, thRes = {}, thK = {};
+const thC = document.createElement('canvas'); thC.width = thC.height = TPX;
 const thG = new THREE.Group(); thG.rotation.y = XF.theta; thG.position.set(XF.tx, 0, -XF.ty); impG.add(thG);
 const thTex = new THREE.CanvasTexture(thC); thTex.colorSpace = THREE.SRGBColorSpace;
-const thMesh = new THREE.Mesh(new THREE.PlaneGeometry(TS, TS).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: thTex, transparent: true, opacity: 0.8, depthWrite: false }));
+const thMesh = new THREE.Mesh(new THREE.PlaneGeometry(TS, TS).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: thTex, transparent: true, opacity: 0.82, depthWrite: false, toneMapped: false }));
 thMesh.renderOrder = 4; thG.add(thMesh); groups.th.push(thMesh);
 const ring500 = new THREE.Mesh(new THREE.RingGeometry(492, 508, 96).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x141414, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }));
 ring500.renderOrder = 4; thG.add(ring500); groups.th.push(ring500);
-const outMk = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 60, 12).translate(0, 30, 0), new THREE.MeshLambertMaterial({ color: 0xd9472b }));
+const outMk = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 60, 12).translate(0, 30, 0), new THREE.MeshLambertMaterial({ color: 0x7a0177 }));
 outMk.userData.pick = 'IMP_TH'; thG.add(outMk); groups.th.push(outMk);
-const thLabel = el('div', null, 'pin'); const thLb = new CSS2DObject(thLabel); outMk.add(thLb); thLb.position.set(0, 110, 0);
+const thLabel = el('div', null, 'pin'), thLb = new CSS2DObject(thLabel); outMk.add(thLb); thLb.position.set(0, 110, 0);
 const thTXT = el('b', '溫排水排放口'), thSm = el('small'); thLabel.append(thTXT, thSm);
-// thG 與模型群組同一座標框：區域座標為 (模型 x, 高度, −模型 y)；高度隨 impG 跟著底圖抬升
-function thPlace() {
-  const [x, y] = TH[thv].at, h = 0.8;
-  for (const m of [thMesh, ring500]) m.position.set(x, h, -y);
-  outMk.position.set(x, h - 2, -y);
+function thPlace() { const [x, y] = TH[thv].at; for (const m of [thMesh, ring500]) m.position.set(x, 0.8, -y); outMk.position.set(x, -1.2, -y); }
+const THL = [[0.5, [252, 197, 192]], [1, [250, 159, 181]], [2, [221, 52, 151]], [3, [151, 1, 135]], [4, [73, 0, 106]]];
+$('t_leg').replaceChildren(...THL.map(([v, c], i) => { const s = el('span'), k = el('i'); k.style.background = `rgb(${c})`; s.append(k, document.createTextNode(i < 4 ? `${v}–${THL[i + 1][0]}` : '≥4 ℃')); return s; }));
+let th500 = 0, thJob = 0, thCur = null, thMaxNow = null;
+function thGrid(v) {
+  const [ox, oy] = TH[v].at, w = new Uint8Array(TW * TW);
+  for (let j = 0; j < TW; j++) for (let i = 0; i < TW; i++) { const [e, n] = toEN(ox + (i + 0.5 - TW / 2) * TDX, oy + (TW / 2 - j - 0.5) * TDX); w[j * TW + i] = osmMask(e, n); }
+  // 只保留與排放口相連的水域
+  let c = -1, bd = 1e9; for (let k = 0; k < w.length; k++) if (w[k]) { const d = Math.hypot(k % TW + 0.5 - TW / 2, Math.floor(k / TW) + 0.5 - TW / 2); if (d < bd) { bd = d; c = k; } }
+  const s = new Uint8Array(w.length), q = [c]; s[c] = 1; while (q.length) { const k = q.pop(), i = k % TW; for (const [m, ok] of [[k - 1, i > 0], [k + 1, i < TW - 1], [k - TW, k >= TW], [k + TW, k < TW * (TW - 1)]]) if (ok && w[m] && !s[m]) { s[m] = 1; q.push(m); } }
+  return { w: s, src: [c] };
 }
-const thRamp = t => t < 0.5 ? null : t < 1 ? [255, 240, 170, 110] : t < 2 ? [254, 196, 79, 160] : t < 3 ? [253, 141, 60, 190] : t < 4 ? [240, 59, 32, 210] : [165, 0, 38, 230];
-let th500 = 0;
+const thSamp = (G, A, u, v) => {   // 雙線性內插，只用水域格
+  const x = u - 0.5, y = v - 0.5, i = Math.floor(x), j = Math.floor(y); let s = 0, k = 0;
+  for (const [a, b] of [[i, j], [i + 1, j], [i, j + 1], [i + 1, j + 1]]) if (a >= 0 && b >= 0 && a < TW && b < TW && G.w[b * TW + a]) { const f = (1 - Math.abs(x - a)) * (1 - Math.abs(y - b)); s += f * A[b * TW + a]; k += f; } return k > 0 ? s / k : 0; };
+const thRing = (G, A) => { let m = 0; for (let d = 0; d < 360; d += 3) { const u = TW / 2 + 500 / TDX * Math.cos(d * Math.PI / 180), v = TW / 2 + 500 / TDX * Math.sin(d * Math.PI / 180); if (G.w[Math.floor(v) * TW + Math.floor(u)]) m = Math.max(m, thSamp(G, A, u, v)); } return m; };
+function thRun(v, P, done) {
+  const key = [v, P.U, P.K].join(); if (thRes[key]) { done(thRes[key]); return; }
+  const job = thJob, G = thGrid(v), it = SIM.thermalGen({ N: TW, dx: TDX, water: G.w, src: G.src, U0: P.U, K: P.K, lam: TH0.Ks / (RCP_W * TH0.h) });
+  (function step() { if (job !== thJob) return; const t0 = performance.now(); let r; do r = it.next(); while (!r.done && performance.now() - t0 < jobMs()); if (!r.done) { setTimeout(step, 0); return; }
+    done(thRes[key] = { G, out: r.value.out, mx: Math.max(...r.value.out.map(A => thRing(G, A))) }); })();
+}
+function thSolve() {   // 先在參考條件校正排放強度，再以同一強度解目前條件
+  if (!osmMask) { osmWait.push(thSolve); return; } thJob++; const v = thv; $('t_max').textContent = '計算中';
+  thRun(v, TH0, r0 => { thK[v] = TH[v].t500 / r0.mx; thRun(v, THP, r => { thCur = r; thMaxNow = r.mx * thK[v]; thDraw(); }); });
+}
 function thDraw() {
-  const ctx = thC.getContext('2d'), img = ctx.createImageData(TW, TW), L = thL(), c = CS * Math.sin(tide), [ox, oy] = TH[thv].at;
-  th500 = 0;
-  for (let j = 0; j < TW; j++) for (let i = 0; i < TW; i++) {
-    const lx = (i + 0.5) / TW * TS - TS / 2, ly = TS / 2 - (j + 0.5) / TW * TS, mx = ox + lx, my = oy + ly;
-    const k = (j * TW + i) * 4;
-    if (!(mx > 3189 || my < -20)) continue;                       // 新生地陸側不畫
-    const d = Math.hypot((lx - c) / KX, ly), t = T0 * Math.exp(-d / L);
-    const r = Math.hypot(lx, ly); if (Math.abs(r - 500) < TS / TW) th500 = Math.max(th500, t);
-    const col = thRamp(t); if (!col) continue;
-    img.data[k] = col[0]; img.data[k + 1] = col[1]; img.data[k + 2] = col[2]; img.data[k + 3] = col[3];
-  }
-  // 4 ℃ 等溫線
-  ctx.putImageData(img, 0, 0); thTex.needsUpdate = true;
-  thSm.textContent = `500 m 處溫升 ${th500.toFixed(2)} ℃（標準 4 ℃）`;
-  $('t_500').textContent = `${th500.toFixed(2)} ℃`; $('t_max').textContent = `${TH[thv].t500.toFixed(2)} ℃（標準 4 ℃）`;
-  $('t_tide').textContent = Math.sin(tide) > 0.3 ? '漲潮（往東南）' : Math.sin(tide) < -0.3 ? '退潮（往西北）' : '轉潮';
+  const x = thC.getContext('2d'); if (!thCur) { x.clearRect(0, 0, TPX, TPX); thSm.textContent = '計算中'; return; }
+  const { G, out } = thCur, F = out.length, ph = ((tide / (2 * Math.PI)) % 1 + 1) % 1 * F - 1, f0 = (Math.floor(ph) + F) % F, f1_ = (f0 + 1) % F, fr = ph - Math.floor(ph), k = thK[thv], A = new Float32Array(TW * TW);
+  for (let c = 0; c < A.length; c++) A[c] = (out[f0][c] * (1 - fr) + out[f1_][c] * fr) * k;
+  const img = x.createImageData(TPX, TPX); let area = 0; for (let c = 0; c < A.length; c++) if (A[c] >= 1) area += TDX * TDX;
+  for (let j = 0; j < TPX; j++) for (let i = 0; i < TPX; i++) { const u = (i + 0.5) / TR, v = (j + 0.5) / TR; if (!G.w[Math.floor(v) * TW + Math.floor(u)]) continue; const t = thSamp(G, A, u, v); if (t < 0.5) continue; let b = 0; while (b < 4 && t >= THL[b + 1][0]) b++; const c = THL[b][1], o = (j * TPX + i) * 4; img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 150 + b * 24; }
+  x.putImageData(img, 0, 0); thTex.needsUpdate = true; th500 = thRing(G, A);
+  const bad = thMaxNow > 4; thSm.textContent = `500 m 處溫升 ${th500.toFixed(2)} ℃（標準 4 ℃）`;
+  $('t_500').textContent = `${th500.toFixed(2)} ℃`; $('t_max').textContent = `${thMaxNow.toFixed(2)} ℃（標準 4 ℃）`; $('t_max').className = bad ? 'bad' : '';
+  $('t_area').textContent = `${(area / 1e4).toFixed(0)} 公頃`; $('t_mw').textContent = `約 ${fN(k * TH0.h * RCP_W / 1e6)} MW`;
+  const s = Math.sin(tide); $('t_tide').textContent = Math.abs(s) < 0.2 ? '轉潮' : `${s > 0 ? '漲潮（往東南）' : '退潮（往西北）'} ${(THP.U * Math.abs(s)).toFixed(2)} m/s`;
 }
 let thAcc = 0;
 window.__impTick = dt => {
   const k = paused ? 0 : +sp.value;
   if (groups.th[0].visible) { tide += dt * k * 2 * Math.PI / (12.42 * 3600) * 60; thAcc += dt; if (thAcc > 0.25) { thAcc = 0; thDraw(); } }
+  puffTick(dt * k);
   if (parts.visible) {
     const [wx, wy] = windTo(), v = AIR.u * 40 * dt;
     for (let i = 0; i < NP; i++) {
@@ -1225,15 +1651,25 @@ wd.addEventListener('input', () => { AIR.dir = +wd.value; airUpdate(); });
 wu.addEventListener('input', () => { AIR.u = +wu.value; $('a_wuv').textContent = wu.value + ' m/s'; airUpdate(); });
 $('a_st').addEventListener('change', e => { AIR.stab = e.target.value; airUpdate(); });
 $('a_pol').addEventListener('change', e => { AIR.pol = e.target.value; airUpdate(); });
+const bindR = (id, out, fn) => $(id).addEventListener('input', e => { $(out).textContent = fn(+e.target.value); });
+bindR('a_zi', 'a_ziv', v => { AIR.zi = v; airUpdate(); return fN(v) + ' m'; });
+bindR('a_sp', 'a_spv', v => { AIR.shore = v / 100; airUpdate(); return v + '%'; });
+bindR('a_ev', 'a_evv', v => { AIR.ev = v / 100; airUpdate(); return v + '%'; });
+bindR('n_mit', 'n_mitv', v => { nzMit = v; update(); return v ? `−${v} dB` : '0 dB'; });
+let thTimer = 0; const thLater = () => { clearTimeout(thTimer); thTimer = setTimeout(thSolve, 300); };
+bindR('t_u', 't_uv', v => { THP.U = v; thLater(); return v.toFixed(2) + ' m/s'; });
+bindR('t_k', 't_kv', v => { THP.K = v; thLater(); return v + ' m²/s'; });
+document.querySelectorAll('input[name=gnd]').forEach(r => r.addEventListener('change', () => { nzAl = +r.value; nzBuild(); drawNoise(); }));
+thSolve();
 document.querySelectorAll('[data-wind]').forEach(b => b.addEventListener('click', () => { wd.value = AIR.dir = +b.dataset.wind; airUpdate(); }));
-document.querySelectorAll('input[name=thv]').forEach(r => r.addEventListener('change', () => { thv = r.value; thPlace(); thDraw(); $('t_src').textContent = TH[thv].src; }));
+document.querySelectorAll('input[name=thv]').forEach(r => r.addEventListener('change', () => { thv = r.value; thPlace(); thSolve(); $('t_src').textContent = TH[thv].src; }));
 function rcpAirRows(i) {
   if (!rcpAir.length) return [];
-  return [el('h4', `空品（本頁示意模式，${AIR.dir}° 風、${AIR.u} m/s、穩定度 ${AIR.stab}）`),
+  return [el('h4', `空品（本頁模式，${AIR.dir}° 風、${AIR.u} m/s、穩定度 ${AIR.stab}）`),
     table(['項目', '數值'], [[`${airName()} 增量`, `${rcpAir[i] < 10 ? rcpAir[i].toFixed(2) : f1(rcpAir[i])} ${airUnit()}`]]),
-    el('p', '單一風向、地面濃度的高斯煙流篩選估算，含船席發電機與尖峰小時貨櫃車；與報告 ISCST3 的最大值不同，僅供比較方向與相對大小。', 'note')];
+    el('p', '目前氣象下的高斯煙流小時值，含船席發電機與尖峰小時貨櫃車。書件值是 ISCST3 結果，條件不同；最不利氣象的比較見側欄「空品擴散」。', 'note')];
 }
-thPlace(); thDraw(); $('t_src').textContent = TH[thv].src;
+thPlace(); $('t_src').textContent = TH[thv].src;
 
 // ===== 環境影響（第三階段）：海域生態 BACI、陸域生態與植栽、引進產業廠區與屋頂光電、景觀視點、碳排計數 =====
 const V3 = THREE.Vector3;
@@ -1305,7 +1741,7 @@ FAC.forEach(f => {
   const c = [P(f.u[0], f.v[0]), P(f.u[1], f.v[0]), P(f.u[1], f.v[1]), P(f.u[0], f.v[1])];
   const sh = new THREE.Shape(c.map(([e, n]) => new THREE.Vector2(e, n)));
   const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: f.h, bevelEnabled: false }).rotateX(-Math.PI / 2), [facM, facM2]);
-  m.position.y = 0.5; m.userData.pick = 'IMP_FAC'; m.userData.card = facCard(f);
+  m.position.y = 0.5; m.castShadow = m.receiveShadow = true; m.userData.pick = 'IMP_FAC'; m.userData.card = facCard(f);
   const g = new THREE.Group(); g.add(m);
   if (f.kwp) {
     const um = (f.u[0] + f.u[1]) / 2, pv = new THREE.Mesh(quad([P(f.u[0] + 0.005, f.v[0] + 0.03), P(um, f.v[0] + 0.03), P(um, f.v[1] - 0.03), P(f.u[0] + 0.005, f.v[1] - 0.03)], f.h + 1.2), pvM);
@@ -1342,7 +1778,7 @@ for (const v of [0.3, 0.7]) leco.add(outline([P(0.03, v), P(0.97, v)], 0x2e7d4f,
       o.position.set(e, 0.5, -nn); o.scale.set(1, h * 0.45 * s, 1); o.rotation.set(0, 0, 0); o.updateMatrix(); tm.setMatrixAt(i, o.matrix);
       o.position.set(e, 0.5 + h * 0.6 * s, -nn); o.scale.set(r * s, r * s * 0.85, r * s); o.updateMatrix(); cm.setMatrixAt(i, o.matrix);
     }
-    for (const m of [tm, cm]) { m.userData.pick = 'IMP_TREE'; leco.add(m); }
+    for (const m of [tm, cm]) { m.castShadow = true; m.userData.pick = 'IMP_TREE'; leco.add(m); }
   }
 }
 function setPhase(p) {
@@ -1354,11 +1790,12 @@ function setPhase(p) {
 lyrEl.querySelector('input[data-k=fac]').addEventListener('change', () => setTimeout(() => setPhase(phase), 0));
 // --- 碳排計數
 const CO2 = { elec: 25193.37, water: 35.73, green: 28.444 };
-const solarRed = () => FAC.filter(f => f.kwp && f.ph <= phase).reduce((a, f) => a + f.red, 0);
+let gridK = 1;   // 電網排碳係數相對書件的倍數
+const solarRed = () => gridK * FAC.filter(f => f.kwp && f.ph <= phase).reduce((a, f) => a + f.red, 0);
 let simSec = 0;
 function carbonDraw() {
-  const em = CO2.elec + CO2.water, red = solarRed() + CO2.green, net = em - red;
-  $('c_tb').replaceChildren(...[['用電排放', CO2.elec, 1], ['用水排放', CO2.water, 1], [`屋頂光電減碳（至第${'一二三'[phase - 1]}階段）`, -solarRed()], ['綠化固碳', -CO2.green], ['淨排放', net, 2]].map(([n, v, k]) => {
+  const em = CO2.elec * gridK + CO2.water, red = solarRed() + CO2.green, net = em - red;
+  $('c_tb').replaceChildren(...[['用電排放', CO2.elec * gridK, 1], ['用水排放', CO2.water, 1], [`屋頂光電減碳（至第${'一二三'[phase - 1]}階段）`, -solarRed()], ['綠化固碳', -CO2.green], ['淨排放', net, 2]].map(([n, v, k]) => {
     const tr = el('tr'), a = el('td', n), b = el('td', (v < 0 ? '−' : '') + fN(Math.abs(v)), 'n'); if (k === 2) { a.style.fontWeight = b.style.fontWeight = '700'; } tr.append(a, b); return tr; }));
   const W = 300, sc = W / em, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} 54`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
@@ -1373,10 +1810,11 @@ function carbonDraw() {
 }
 function carbonTick(dt) {
   const k = paused ? 0 : +sp.value; simSec += dt * k * 60;      // 模擬速度 1× ＝ 每秒 1 分鐘
-  const yr = 365 * 86400, em = (CO2.elec + CO2.water) * simSec / yr, red = (solarRed() + CO2.green) * simSec / yr;
+  const yr = 365 * 86400, em = (CO2.elec * gridK + CO2.water) * simSec / yr, red = (solarRed() + CO2.green) * simSec / yr;
   $('c_t').textContent = `${(simSec / 86400).toFixed(1)} 天`; $('c_em').textContent = `${em.toFixed(1)} t`; $('c_red').textContent = `${red.toFixed(1)} t`; $('c_net').textContent = `${(em - red).toFixed(1)} t`;
 }
 document.querySelectorAll('input[name=fph]').forEach(r => r.addEventListener('change', () => setPhase(+r.value)));
+$('c_ef').addEventListener('input', e => { gridK = e.target.value / 100; $('c_efv').textContent = gridK === 1 ? '書件值' : `書件的 ${e.target.value}%`; carbonDraw(); });
 $('c_reset').addEventListener('click', () => { simSec = 0; });
 // --- 景觀視點
 const VP = [
@@ -1391,6 +1829,7 @@ const OVER = ['lbl', 'stn', 'rcpt', 'los', 'nz', 'air', 'wind', 'th', 'eco'];
 VP.forEach(v => {
   const b = el('button', v.n); b.type = 'button';
   b.addEventListener('click', () => {
+    foRestore();
     if (preVE === null) { preVE = +ve.value; preLyr = OVER.map(k => [k, lyrEl.querySelector(`input[data-k=${k}]`).checked]); OVER.forEach(k => setLayer(k, false)); }
     ve.value = 1; ve.dispatchEvent(new Event('input'));
     const y0 = baseY() + 0.4;
@@ -1405,6 +1844,12 @@ setPhase(3);
 
 { const t0 = window.__impTick; window.__impTick = dt => { t0(dt); carbonTick(dt); }; }
 
+// 方法說明視窗用的目前值
+function helpVals() {
+  const R = SIM.rise(AIR.u, AIR.stab), Q = scn ? +tc.value * KPCU : 0, q = BERTH_TY.nox * 1e6 / 31536000;
+  return { n: tc.value, V: TV, pcu: fN(Q), veh: fN(Q / 2), al: nzAl, mit: nzMit, wind: `${AIR.dir}°、${AIR.u} m/s、穩定度 ${AIR.stab}`, us: R.us.toFixed(1), F: R.F.toFixed(2), dh: R.dh.toFixed(1), he: Math.round(R.hs + R.dh), zi: fN(AIR.zi), shore: Math.round(AIR.shore * 100), ev: Math.round(AIR.ev * 100), qs: q.toFixed(1), U: THP.U.toFixed(2), K: THP.K, t500: TH[thv].t500, tmax: thMaxNow == null ? '計算中' : thMaxNow.toFixed(2) + ' ℃', mw: thK[thv] ? '約 ' + fN(thK[thv] * TH0.h * RCP_W / 1e6) + ' MW' : '計算中', grid: Math.round(gridK * 100), phase, ve: ve.value, mag: bioMag,
+    worst: window.__worst ? RCP.map((r, i) => [r.n, window.__worst[i], r.air]).filter(x => x[2]) : [], pol: AIR.pol, vib: STN.filter(s => s.vb).map(s => { const v = s.vb; return [s.s, SIM.vibLL(qs(v.Q1, v.Q2 + QREF / 2)) - SIM.vibLL(qs(v.Q1, v.Q2)), v.inc]; }) };
+}
 // CSS2D 標籤跟隨上層物件的可見性（圖層關閉時一併隱藏）
 { const t1 = window.__impTick; window.__impTick = dt => { t1(dt);
   impG.traverse(o => { if (!o.isCSS2DObject) return; let v = true; for (let p = o.parent; p; p = p.parent) if (!p.visible) { v = false; break; } o.visible = v; }); }; }
@@ -1435,7 +1880,7 @@ function mBuild() {
     const g = new THREE.Group(); g.position.set(p[0] + 70, 0.5, -p[1]); g.visible = on;
     const m = new THREE.Mesh(colG, new THREE.MeshLambertMaterial({ color: 0x1a9850 }));
     m.userData.pick = 'IMP_MON'; m.userData.card = () => mCard(s.st); g.add(m);
-    const d = el('div', null, 'pin'), b = el('b', s.st.replace('海域水質 ', '')), sm = el('small'); d.append(b, sm);
+    const d = el('div', null, 'pin'), b = el('b', s.st.replace('海域水質 ', '')), sm = el('small'); d.append(b, sm); d.dataset.mon = 1;
     d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.addEventListener('click', () => { activeCard = () => mCard(s.st); info.replaceChildren(...activeCard()); });
     const lb = new CSS2DObject(d); g.add(lb);
     impG.add(g); groups.mon.push(g); mCols.push({ s, g, m, lb, sm });
@@ -1705,11 +2150,18 @@ function bioTick() {
 $('b_mag').addEventListener('input', e => { bioMag = +e.target.value; $('b_magv').textContent = bioMag + '×'; });
 
 window.__impUpdate = update;
+window.__val = helpVals;
 document.querySelectorAll('input[name=scn]').forEach(r => r.addEventListener('change', () => { scn = +r.value; update(); }));
 document.querySelectorAll('input[name=pk]').forEach(r => r.addEventListener('change', () => { pk = r.value; update(); }));
-fetch('impact.json').then(r => r.json()).then(d => { SEG = d.seg; NR = d.n; buildCorridors(d.cor); update(); }).catch(e => console.error('impact', e));
+fetch('impact.json').then(r => r.json()).then(d => { SEG = d.seg; NR = d.n; COR = d.cor; tagRoutes(); buildCorridors(d.cor); update(); nzBuild(); }).catch(e => console.error('impact', e));
 update();
 }
+
+// 方法說明視窗
+{ const dlg = document.getElementById('hd'), body = document.getElementById('hd_b');
+  const open = k => { const v = window.__val ? window.__val() : {}, H = HELP[k](v); document.getElementById('hd_t').textContent = H.t; body.innerHTML = H.h; body.scrollTop = 0; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
+  document.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); open(b.dataset.help); }));
+  document.getElementById('hd_x').addEventListener('click', () => dlg.close()); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); }
 
 // 側欄頁籤
 { const tabs = [...document.querySelectorAll('.tabs [role=tab]')], panel = document.querySelector('.panel');
@@ -1865,6 +2317,16 @@ document.addEventListener('visibilitychange', () => { if (!ac || !SND.on) return
   document.getElementById('h_hide').addEventListener('change', e => { if (era !== 'now') hideDev(e.target.checked); });
 }
 
+let frame = 0, trolT = 0, lblAt = 0;
+document.getElementById('g_sh').checked = sun.castShadow;
+document.getElementById('g_sh').addEventListener('change', e => { sun.castShadow = e.target.checked; shPlane.visible = e.target.checked; });
+document.getElementById('g_dc').addEventListener('change', declutter);
+function declutter() {   // 標籤重疊時，依「測站與受體 → 分析點 → 監測柱 → 地名」與遠近決定保留哪個
+  const on = document.getElementById('g_dc').checked, L = [], kept = [];
+  for (const e of css.domElement.children) { if (e.style.display === 'none') continue; if (!on) { e.style.visibility = ''; continue; } const r = e.getBoundingClientRect(); L.push([e, r, (e.classList.contains('lb') ? 3000 : e.dataset.mon ? 2000 : e.title ? 0 : 1000) - +(e.style.zIndex || 0)]); }
+  L.sort((a, b) => a[2] - b[2]);
+  for (const [e, r] of L) { const hit = kept.some(k => r.left < k.right - 3 && r.right > k.left + 3 && r.top < k.bottom - 3 && r.bottom > k.top + 3); e.style.visibility = hit ? 'hidden' : ''; if (!hit) kept.push(r); }
+}
 let last = performance.now();
 renderer.setAnimationLoop(now => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now; stepTrucks(dt); stepBoats(dt); if (window.__impTick) window.__impTick(dt); mapMat.uniforms.uTime.value = now / 1000;
@@ -1873,7 +2335,20 @@ renderer.setAnimationLoop(now => {
     camera.position.lerpVectors(tween.p0, tween.p, e); controls.target.lerpVectors(tween.t0, tween.t, e);
     if (k >= 1) tween = null;
   }
+  frameMs = frameMs * 0.9 + dt * 100;
+  sky.position.copy(camera.position);
+  const cd = camera.position.distanceTo(controls.target), ss = Math.min(3600, Math.max(180, cd * 0.75));
+  if (sun.castShadow && (++frame & 1)) {   // 陰影範圍跟著視角縮放，隔幀更新
+    const c = sun.shadow.camera; if (Math.abs(c.right / ss - 1) > 0.08) { c.left = c.bottom = -ss; c.right = c.top = ss; c.updateProjectionMatrix(); sun.shadow.normalBias = ss / 1200; }
+    sun.target.position.copy(controls.target); sun.position.copy(controls.target).addScaledVector(SUND, 8000); renderer.shadowMap.needsUpdate = true;
+  }
+  if (!paused) trolT += dt * Math.min(+sp.value, 6);
+  for (const t of TROL) { const u = (trolT / 60 + t.ph) % 1, S = a => a * a * (3 - 2 * a), seg = (a, b) => Math.min(1, Math.max(0, (u - a) / (b - a)));   // 船側放下→移往陸側→放下→空返
+    const m = S(seg(0.15, 0.4)) - S(seg(0.65, 0.9)), dn = Math.max(1 - S(seg(0, 0.15)), S(seg(0.4, 0.5)) - S(seg(0.55, 0.65)), S(seg(0.9, 1)));
+    t.tr.position.z = t.z1 + (t.z0 - t.z1) * m; const y = 43 - dn * (m > 0.5 ? 38 : 12); t.sp0.position.y = y; t.rp.scale.y = 47 - y; t.rp.position.y = (47 + y) / 2; t.cb.visible = u > 0.02 && u < 0.52; }
   controls.update(); renderer.render(scene, camera); css.render(scene, camera);
+  if (now - lblAt > 260) { lblAt = now; declutter(); }
+
 });
 }
 </script>

@@ -119,7 +119,7 @@ async function openCase(id) {
   stopAudio(); hideCard(); tick = []; tween = null;
   if (root) { scene.remove(root); dispose(root); root = null; for (const t of [S.osm, S.sat, ...(S.hist || [])]) t?.dispose(); } $('labels').replaceChildren(); C = null; GV = null; sun.position.set(-3000, 5200, 2600);
   $('main').classList.toggle('page', !!meta.page);
-  if (meta.page) { $('meta').textContent = '原有的完整 App，內容與數值和已發布版本相同。'; $('frame').src = meta.page; return; }
+  if (meta.page) { $('meta').textContent = '洲際貨櫃中心完整 App（新版）。拖船與領港船是另外加的示意。'; $('frame').src = meta.page; return; }
   $('frame').removeAttribute('src'); $('load').hidden = false; $('load').style.display = ''; $('load').textContent = '載入案件資料…';
   try {
     const b = `cases/${meta.id}/`, j = f => fetch(b + f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
